@@ -17,3 +17,10 @@ package-lock.json
 
 # Local copies of database rows saved before a data fix (real personal data: never commit)
 backups/
+
+# Local-only folders and Claude local files
+.serena/
+claude-code-project-structure-offthewall/
+prototype/
+CLAUDE.local.md
+.claude/settings.local.json
