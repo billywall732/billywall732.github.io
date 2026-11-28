@@ -1,0 +1,1 @@
+{"hooks":{"PreToolUse":[{"hooks":[{"command":"powershell -ExecutionPolicy Bypass -File .claude/hooks/validate.ps1","type":"command"}],"matcher":"Bash"}]},"permissions":{"allow":["Bash(py -m http.server *)","Bash(node tools/make-pages.mjs)","Bash(git status)","Bash(git diff *)","Read(*)"],"deny":["Bash(rm -rf *)","Bash(git push --force *)"]}}
