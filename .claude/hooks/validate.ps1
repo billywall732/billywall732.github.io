@@ -3,7 +3,7 @@
 # It reads the tool input from stdin as JSON and blocks destructive commands.
 # Keep it simple: exit 0 to allow, exit non-zero / output JSON to block.
 $hookInput = [Console]::In.ReadToEnd()
-if ($hookInput -match 'rm -rf\s+/' -or $hookInput -match 'git push --force') {
+if ($hookInput -match 'rm -rf\s+/' -or $hookInput -match 'git push (-f|--force)') {
   Write-Output '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"Blocked: destructive command"}}'
   exit 0
 }
