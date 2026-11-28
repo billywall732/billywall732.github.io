@@ -20,6 +20,7 @@ Notion holds the record of every edit and every planned edit for offthewall.dev 
 
 ## How to work here
 - Explore first. Small, reviewable changes. **Show the diff before every commit. Never push without Billy's OK.**
+- Match the existing style in the file you are editing. Do not reformat unrelated code.
 - Stay build-step-free: no frameworks, no npm dependencies for the site. (`node_modules/` here is only for temporary tool installs and is gitignored.)
 - Never print or commit secrets, keys or cookies. They live in GitHub/Cloudflare secrets. `shared/config.js` holds only non-secret values.
 - Confirm fixes in a real browser at desktop and phone width (Playwright MCP when available).

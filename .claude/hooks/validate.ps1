@@ -2,8 +2,8 @@
 # Wired up in .claude/settings.json as a PreToolUse hook for Bash.
 # It reads the tool input from stdin as JSON and blocks destructive commands.
 # Keep it simple: exit 0 to allow, exit non-zero / output JSON to block.
-$input = [Console]::In.ReadToEnd()
-if ($input -match 'rm -rf\s+/' -or $input -match 'git push --force') {
+$hookInput = [Console]::In.ReadToEnd()
+if ($hookInput -match 'rm -rf\s+/' -or $hookInput -match 'git push --force') {
   Write-Output '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"Blocked: destructive command"}}'
   exit 0
 }
