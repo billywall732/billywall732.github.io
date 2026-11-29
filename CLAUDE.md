@@ -35,6 +35,7 @@ Workbench: Wall Street Ledger (slug `wall-street-ledger`, local folder `portfoli
 | `/`, `/home/`, `/contact/`, `/privacy/`, `/projects/<slug>/` | this repo |
 | `/contrail/`, `/wallet/`, `/code-breaker/`, `/loop-lab/` | this repo (each app in its own folder) |
 | `/snow-surf-report/` | repo `snow-surf-report` |
+| `/snow-surf/` | this repo: a redirect to `/snow-surf-report/` (keeps the `#hash`) |
 | `/my-budget-ledger/` | repo `my-budget-ledger` (local folder `my-budget-ledger`) |
 | `/fantasy-football/` | built and pushed by the league repo (`fantasy-feetpics`) |
 | Wall Street Ledger, Krillion runner/worker | local folders `portfolio-ledger`, `krillion-code-breaker` (no remotes yet) |

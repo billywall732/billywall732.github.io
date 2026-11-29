@@ -67,7 +67,7 @@ export const projects = [
     ],
     tags: ['JavaScript', 'GitHub Actions', 'Supabase', 'Open-Meteo + NOAA'],
     toolkit: ['Supabase', 'Web Push', 'Node.js', 'GitHub Actions', 'Nodemailer', 'Open-Meteo + NOAA'],
-    url: '/snow-surf-report/?cover',
+    url: '/snow-surf/?cover', // short address: snow-surf/index.html redirects to /snow-surf-report/
     code: 'https://github.com/billywall732/snow-surf-report',
     image: '/img/snow-surf.webp',
   },
