@@ -64,7 +64,7 @@ prototype/, photos/, reference/  local only (not committed)
 From the repo folder: `py -m http.server 8080` (on this PC `python` is the Windows Store stub), then open http://localhost:8080/home/. Root-relative paths (`/css/...`) need the server to be rooted here. Links to the other repos' apps (`/snow-surf-report/` etc.) only work on the live site. The CSP Worker doesn't run locally, so check CSP-sensitive changes on the live site too.
 
 ## Deploy (always ask first)
-- Site: GitHub Pages builds from `main` (root). **A push to `main` is a production deploy.** `git push` is set to ask in `.claude/settings.json`. Use the `deploy` skill.
+- Site: `.github/workflows/pages.yml` publishes only the public files on every push to `main`. **A push to `main` is a production deploy.** A new top-level file or folder must be added to its PUBLIC or PRIVATE list, or the deploy stops. `git push` is set to ask in `.claude/settings.json`. Use the `deploy` skill.
 - Workers: `npx wrangler deploy` inside `worker-headers/`, `worker-stats/` or `worker-ai/` (also set to ask).
 
 ## Brand
