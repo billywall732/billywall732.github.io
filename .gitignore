@@ -24,3 +24,9 @@ claude-code-project-structure-offthewall/
 prototype/
 CLAUDE.local.md
 .claude/settings.local.json
+.claude/worktrees/
+
+# Secrets
+.env
+.env.*
+!.env.example
