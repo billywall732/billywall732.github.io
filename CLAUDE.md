@@ -2,14 +2,13 @@
 
 Guidance for Claude Code in this repo: **offthewall.dev** ("Off the Wall"), Billy Wall's personal site and project wall.
 
-## About Billy and the site
-- Billy is a network engineer at AT&T who builds hobby apps. He's learning as he goes: briefly explain the *why* behind non-obvious changes.
+## About the site
+- About Billy and his Notion workspace: see his user-level `~\.claude\CLAUDE.md`.
 - Plain HTML/CSS/JS, **no build step** for the site. Hosted on GitHub Pages (this repo is `billywall732.github.io`, the account's main Pages site); domain via Cloudflare Registrar (`CNAME` = offthewall.dev).
 - One Google sign-in for every app via **Supabase** (row-level security). `shared/auth.js`, `shared/auth-loader.js`, `shared/vendor/supabase-*.js`.
 - Visit counts: GoatCounter via `shared/count.js` (no cookies), read by the hidden `/stats/` page through `worker-stats/`.
 - Security headers (incl. CSP) are added by a Cloudflare Worker in `worker-headers/`. **If a page starts loading a new third-party origin, its CSP allowlist there must be updated** or the browser will block it.
 - Nightly DB backup goes to a private GitHub repo (`offthewall-db`), not this one.
-- Billy plans in Notion (Billy HQ: Projects, Idea Backlog, Learning Plans), reachable through the Notion connector when it's connected.
 
 ## Keep Notion's record current (every shipped change)
 Notion holds the record of every edit and every planned edit for offthewall.dev and the apps. After each change is pushed live:
