@@ -77,7 +77,7 @@ code-breaker/         Krillion Code Breaker, a practice companion for krillion.i
 loop-lab/             Loop Lab, a 16-step loop maker with Web Audio sounds (no visit counter)
 contrail/about/, wallet/about/   redirect to the apps' project pages
 shared/               what both apps use:
-  config.js           every environment value (Firebase, Worker, OAuth client, contact email) in one place
+  config.js           every environment value (Supabase, Worker, OAuth client, contact email) in one place
   store.js            the data layer; Phase 1 keeps everything in memory (a reload starts over)
   trips.js, travel.js trip math (time zones, miles) and the travel summary Wallet reads
   app-shell.js        site header/footer behavior, demo banner, file downloads
