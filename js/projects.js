@@ -194,10 +194,10 @@ export const projects = [
     statusNote: 'Live: a demo with sample data for everyone, and saved data for approved members.',
     updated: '2026-11-08',
     next: [
-      'Claude card research and chat for approved users',
+      'Ask Claude is live for approved members, through the AI Worker',
     ],
     tags: ['JavaScript', 'Rules engine', 'Supabase'],
-    toolkit: ['Supabase', 'Clipboard API', 'File downloads (Blob)', 'localStorage'],
+    toolkit: ['Supabase', 'Claude API', 'Clipboard API', 'File downloads (Blob)', 'localStorage'],
     url: '/wallet/cover/',
     code: 'https://github.com/billywall732/billywall732.github.io/tree/main/wallet',
     image: '/img/wallet.webp',
@@ -321,18 +321,19 @@ export const projects = [
     ],
     why: 'Wedding website builders are fine, but this one is ours and fits right in with everything else here.',
     how: [
-      'A simple site with the schedule, travel tips, places to stay and the registry.',
-      'Guests RSVP with a short Tally form right on the page, and get a confirmation email.',
-      'A countdown keeps everyone excited.',
+      'One Cloudflare Worker serves the whole site: the schedule, travel guides, places to stay and the registry.',
+      'Each household gets its own invite link. Guests answer for everyone in their household on a custom RSVP form and get a personal confirmation email.',
+      'An admin desk behind a Google sign-in shows every RSVP, with a CSV export and visit stats.',
+      'A photo gallery where guests can upload and browse photos and videos.',
     ],
-    status: 'workshop',
-    statusNote: 'Planning the pages.',
-    updated: '2026-11-12',
+    status: 'live',
+    statusNote: 'Live for our guests.',
+    updated: '2026-11-30',
     next: [
-      'The RSVP form (Tally)',
-      'Travel and places to stay',
+      'Open the photo gallery for the wedding month',
     ],
-    tags: ['HTML', 'CSS', 'Tally'],
+    tags: ['Cloudflare Workers', 'Cloudflare D1', 'Resend'],
+    toolkit: ['Astro', 'Cloudflare Workers', 'Cloudflare D1', 'Resend', 'Google Sheets', 'Cloudflare Access'],
     url: null,
     code: null,
     image: null,
@@ -460,8 +461,8 @@ export const projects = [
 // About each project's toolkit (the Toolkit box on Workshop): six tools at most. Only tools found
 // in that app's own code (its repo, or its folder here) belong in it, plus a data source the app is
 // built on (Open-Meteo + NOAA, OurAirports, the ESPN API). Features that are built but switched off
-// don't count yet (Wallet's Claude chat, until its Worker is set up). A project with no code yet
-// (Quizzical, Shred Lab, Wall Wedding) has no toolkit. Where each one was checked (Nov 2026):
+// don't count yet. Wallet's Ask Claude is live, through the AI Worker (worker-ai/). A project with
+// no code yet (Quizzical, Shred Lab) has no toolkit. Where each one was checked (Nov 2026):
 //   snow-surf-report: scripts/fetch-report.mjs (Open-Meteo incl. marine; NOAA NDBC buoys and
 //     CO-OPS tides), js/account.js (Supabase), js/alerts.js + scripts/email (Web Push,
 //     Nodemailer), .github/workflows/update-report.yml (Actions, Pages), scripts/*.mjs (Node)
@@ -471,7 +472,10 @@ export const projects = [
 //   portfolio-ledger: index.html (Google sign-in, Drive v3 for now, IndexedDB, SheetJS), worker/src (Finnhub, CoinGecko)
 //   contrail/: d3 + topojson + world-atlas/us-atlas, Nominatim (app.js), OurAirports
 //     (tools/build-airports.mjs), Supabase for members (shared/store.js)
-//   wallet/: Supabase for members (shared/store.js), navigator.clipboard, saveFile (Blob downloads), localStorage
+//   wallet/: Supabase for members (shared/store.js), Ask Claude (app.js → shared/ai.js → worker-ai/),
+//     navigator.clipboard, saveFile (Blob downloads), localStorage
+//   the wedding repo (private): Astro, one Cloudflare Worker with D1, Resend email, Google Sheets
+//     backup, Cloudflare Access for the admin desk
 //   code-breaker/: an SVG score chart, localStorage. loop-lab/: Web Audio, localStorage
 
 // "Under the Hood" on Workshop (#under-the-hood): what each app talks to. Apps are listed by slug;
@@ -520,7 +524,7 @@ export const hood = {
       steps: [
         '<b>D3</b> draws the map from <b>OurAirports</b> data; <b>Nominatim</b> finds places by name.',
         'Approved members sign in with Google and their trips save to <b>Supabase</b>.',
-        'Gmail import sends a booking email to the <b>Assistant API</b>, which checks you’re a member, caps daily use and asks <b>Claude</b> to pull out the flights and stays.',
+        'Gmail import reads booking emails from <b>Gmail</b> right in your browser. One without booking details built in goes to the <b>Assistant API</b>, which checks you’re a member, caps daily use and asks <b>Claude</b> to pull out the flights and stays.',
       ] },
     { slug: 'wallet',
       blurb: 'A rules engine in the page, with saved wallets and an Ask Claude feature behind the same Assistant API as Contrail.',
@@ -551,7 +555,7 @@ export const hood = {
       steps: [
         'Statement imports run in your <b>browser</b>.',
         'A <b>Prices API</b> will fetch live prices from <b>Finnhub</b> and <b>CoinGecko</b> and keep those keys off the page.',
-        'Holdings will save to <b>Supabase</b>, like the other apps.',
+        'Holdings save to your own <b>Google Drive</b>.',
       ] },
     { slug: 'loop-lab', bench: true,
       blurb: 'On the workbench. Nothing leaves your browser.',
@@ -579,7 +583,9 @@ export const hood = {
     { id: 'claude', type: 'ai', name: 'Claude API', sub: 'Reads emails, answers, plays' },
     { id: 'cf-data', type: 'data', name: 'Cloudflare D1 + KV', sub: 'Small tables and caches' },
     { id: 'supabase', type: 'data', name: 'Supabase', sub: 'Postgres and Google sign-in' },
+    { id: 'drive', type: 'data', name: 'Google Drive', sub: 'Saved holdings, in your own Drive' },
     { id: 'airports', type: 'api', name: 'OurAirports + Nominatim', sub: 'Airports and places' },
+    { id: 'gmail', type: 'api', name: 'Gmail', sub: 'Booking emails, read in your browser' },
     { id: 'markets', type: 'api', name: 'Finnhub + CoinGecko', sub: 'Live prices', planned: true },
     { id: 'sheets', type: 'api', name: 'Google Sheets', sub: 'League ice tally, RSVP copy and backup' },
     { id: 'resend', type: 'api', name: 'Resend', sub: 'RSVP confirmation emails' },
@@ -608,6 +614,7 @@ export const hood = {
     ['cron', 'codebreaker', ['krillion-code-breaker']],
     ['contrail', 'supabase', ['contrail']],
     ['contrail', 'airports', ['contrail']],
+    ['contrail', 'gmail', ['contrail']],
     ['contrail', 'assistant', ['contrail']],
     ['assistant', 'claude', ['contrail', 'wallet']],
     ['assistant', 'cf-data', ['contrail', 'wallet']],
@@ -619,7 +626,7 @@ export const hood = {
     ['wall-street-ledger', 'browser', ['wall-street-ledger']],
     ['wall-street-ledger', 'prices', ['wall-street-ledger'], true],
     ['prices', 'markets', ['wall-street-ledger'], true],
-    ['wall-street-ledger', 'supabase', ['wall-street-ledger'], true],
+    ['wall-street-ledger', 'drive', ['wall-street-ledger']],
     ['loop-lab', 'browser', ['loop-lab']],
     ['wall-wedding', 'wedding-api', ['wall-wedding']],
     ['wedding-api', 'cf-data', ['wall-wedding']],
@@ -633,7 +640,7 @@ export const hood = {
 };
 // Where each wire was checked (Nov 2026):
 //   contrail/: shared/store.js (Supabase), tools/build-airports.mjs (OurAirports), app.js (Nominatim),
-//     gmail.js (Gmail import posts to the Assistant API)
+//     gmail.js (reads Gmail in the browser; posts emails without booking data to the Assistant API)
 //   wallet/: shared/store.js (Supabase), app.js askWallet via shared/ai.js (Assistant API)
 //   worker-ai/: wrangler.toml + src (Claude, a KV daily counter, the member check against Supabase)
 //   worker-stats/: wrangler.toml + src (a 10-minute cron, GoatCounter for this site and the league,
@@ -642,8 +649,9 @@ export const hood = {
 //   the league repo: fetch.mjs (ESPN, the ice tally from Google Sheets), notify.mjs (email), the
 //     refresh Worker (GitHub API), page templates (GoatCounter)
 //   the Krillion folders: worker wrangler.toml (crons, D1), runner (Playwright, Claude in answer.mjs)
-//   snow-surf-report, my-budget-ledger, portfolio-ledger, loop-lab/: as in the Toolkit note above
-//     (the Prices API and Supabase for Wall Street Ledger are planned, so dashed)
+//   snow-surf-report, my-budget-ledger, portfolio-ledger, loop-lab/: as in the Toolkit note above.
+//     portfolio-ledger saves to Google Drive today and has no Supabase code yet, so no Supabase wire;
+//     its Prices API is planned, so dashed
 //   Wall Wedding: its own private repo, taken as given (not checked here)
 
 // "Off the clock". rating is how good I am, out of 5. photos are the ones in
