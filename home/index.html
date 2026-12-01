@@ -43,7 +43,7 @@
   <script src="/js/slide.js"></script>
   <!-- Anonymous visit counts (GoatCounter: no cookies, no personal data). Each tab counts as its own page (js/main.js). -->
   <script data-goatcounter="https://offthewall.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="/shared/count.js"></script>
-  <script type="module" src="/js/main.js?v=3"></script>
+  <script type="module" src="/js/main.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -133,6 +133,42 @@
       </button>
       <div id="toolkit" class="workbench" hidden>
         <div class="toolkit"></div>
+      </div>
+
+      <!-- How the site and every app are wired together, behind a third box (#under-the-hood).
+           js/main.js draws the diagram and the path card from hood in js/projects.js -->
+      <button type="button" class="workbench-toggle hood-toggle" aria-expanded="false" aria-controls="under-the-hood">
+        <span class="workbench-label">Under the Hood <span class="workbench-arrow" aria-hidden="true">→</span><span class="new-pill">New</span></span>
+        <span class="workbench-sub">How the site and every app are wired together</span>
+      </button>
+      <div id="under-the-hood" class="workbench" hidden>
+        <div class="hood">
+          <section class="hood-panel" aria-labelledby="hood-reach">
+            <h3 class="eyebrow" id="hood-reach">How a page reaches you</h3>
+            <div class="hood-strip">
+              <div class="hood-hop"><span class="hood-hop-kicker">You</span><strong>Your browser</strong><span>Asks for offthewall.dev</span></div>
+              <span class="hood-hop-arrow" aria-hidden="true">→</span>
+              <div class="hood-hop is-cf"><span class="hood-hop-kicker">Front door</span><strong>Cloudflare</strong><span>Owns the domain and sits in front of every request. A small Worker adds security headers to each page.</span></div>
+              <span class="hood-hop-arrow" aria-hidden="true">→</span>
+              <div class="hood-hop"><span class="hood-hop-kicker">Host</span><strong>GitHub Pages</strong><span>Serves the HTML, CSS and JavaScript. Free, no server to run.</span></div>
+            </div>
+            <p class="hood-note">Every app below is plain static files served this way. Anything that needs a secret key or a schedule lives somewhere else: that’s what the diagram shows. <b>Wall Wedding is the exception:</b> it runs entirely on its own Cloudflare Worker, on its own private domain.</p>
+          </section>
+
+          <section class="hood-panel" aria-labelledby="hood-wire">
+            <h3 class="eyebrow" id="hood-wire">What each app talks to</h3>
+            <ul class="hood-legend" aria-label="Filter by kind"></ul>
+            <div class="hood-diagram">
+              <svg class="hood-wires" aria-hidden="true" focusable="false"></svg>
+              <div class="hood-col is-apps"><p class="hood-col-head">The apps</p></div>
+              <div class="hood-col is-mid"><p class="hood-col-head">What runs them</p></div>
+              <div class="hood-col is-right"><p class="hood-col-head">Data and services</p></div>
+            </div>
+            <p class="hood-foot"><span class="hood-wb-key"><i aria-hidden="true">🔧</i>On the workbench</span> Still being built.</p>
+          </section>
+
+          <section class="hood-panel hood-path" aria-live="polite" aria-label="The picked path"></section>
+        </div>
       </div>
     </section>
 

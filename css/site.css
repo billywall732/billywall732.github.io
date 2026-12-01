@@ -925,6 +925,127 @@ footer.wrap { margin-top: 72px; }
 :root[data-theme='blueprint'] .kit-tools li { color: var(--ink); font-family: var(--label); }
 @media (prefers-reduced-motion: reduce) { .kit-tools li { box-shadow: none; } }
 
+/* ---------- Workshop: Under the Hood ---------- */
+/* The third box, in the workshop yellow: how a page reaches you, a wiring diagram (apps → what runs
+   them → data and services, with curved wires drawn behind the cards) and a path card. Wires and
+   dots take their color from the kind of thing they lead to (--t-*); an app's own color stays on
+   its icon tile, its tagline and the path card's kicker. */
+:root, :root[data-theme='dark'] { --t-worker: #ff9f5a; --t-job: #5fd38d; --t-data: #3dd6c6; --t-api: #8fb3ff; --t-ai: #c9a7ff; --t-browser: #a9a396; }
+:root[data-theme='light'] { --t-worker: #a8480a; --t-job: #17803f; --t-data: #0f8a7e; --t-api: #2f5fb8; --t-ai: #6c3fc4; --t-browser: #6d6960; }
+:root[data-theme='blueprint'] { --t-worker: #ffc59e; --t-job: #9ff0c0; --t-data: #8ff0e2; --t-api: #d6e6ff; --t-ai: #ecdcff; --t-browser: #c9dbf5; }
+
+.hood-toggle { border-color: var(--workshop); background: color-mix(in srgb, var(--workshop) 5%, transparent); }
+.hood-toggle:hover { background: color-mix(in srgb, var(--workshop) 11%, transparent); }
+.hood-toggle .workbench-label { color: var(--workshop); }
+.new-pill {
+  margin-left: 8px; padding: 3px 9px; vertical-align: 4px;
+  font: 700 11px/1.4 var(--label); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--workshop); background: color-mix(in srgb, var(--workshop) 15%, transparent); border-radius: 999px;
+}
+#under-the-hood { margin-top: 20px; }
+.hood { display: grid; gap: 18px; }
+.hood-panel { min-width: 0; padding: 22px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); }
+.hood .eyebrow { margin-bottom: 14px; font-family: var(--sans); line-height: 1.3; }
+
+/* How a page reaches you */
+.hood-strip { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.hood-hop { flex: 1 1 180px; min-width: 0; padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--rule); border-radius: 12px; }
+.hood-hop.is-cf { border-color: color-mix(in srgb, var(--t-worker) 55%, var(--rule)); }
+.hood-hop strong { display: block; font: 700 16px/1.25 var(--display); }
+.hood-hop > span:last-child { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+.hood-hop-kicker { display: block; margin-bottom: 6px; font: 650 11px/1.3 var(--label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.hood-hop-arrow { display: grid; flex: none; place-items: center; font: 700 20px/1 var(--display); color: var(--muted); }
+.hood-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.hood-note b { font-weight: 600; color: var(--ink-2); }
+
+/* Legend: filter chips by kind */
+.hood-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.hood-legend button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 13px;
+  font: 600 13px/1 var(--label); color: var(--ink-2); background: var(--surface-2);
+  border: 1px solid var(--rule); border-radius: 999px; cursor: pointer;
+}
+.hood-legend button[aria-pressed='true'] { color: var(--ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+.hood-sw { width: 10px; height: 10px; background: var(--c); border-radius: 3px; }
+.hood-sw.is-dashed { width: 14px; height: 0; background: none; border-top: 2px dashed var(--c); border-radius: 0; }
+
+/* The diagram: three columns of one height, the cards stretching to fill it */
+.hood-diagram { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(40px, 7vw, 96px); }
+.hood-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hood-wires path { fill: none; stroke: var(--c); stroke-width: 1.6; opacity: 0.28; transition: opacity 0.2s, stroke-width 0.2s; }
+.hood-wires path.is-planned { stroke-dasharray: 5 5; }
+.hood-wires path.on { opacity: 0.95; stroke-width: 2.4; }
+.hood-wires path.off { opacity: 0.06; }
+.hood-col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.hood-col > .hood-node { flex: 1 1 auto; }
+.hood-col-head { margin: 0 0 4px; font: 650 12px/1.3 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.hood-node {
+  --c: var(--muted);
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 9px 12px;
+  font: inherit; text-align: left; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 12px; cursor: pointer;
+  transition: border-color 0.2s, opacity 0.2s, background-color 0.2s;
+}
+.hood-node:hover { border-color: color-mix(in srgb, var(--ink) 30%, var(--rule)); }
+.hood-dot { flex: none; width: 10px; height: 10px; background: var(--c); border-radius: 3px; }
+.hood-txt { display: grid; min-width: 0; }
+.hood-name { font: 650 14.5px/1.25 var(--sans); }
+.hood-sub { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.hood-node.is-planned { border-style: dashed; }
+.hood-node.is-planned .hood-name::after { content: ' · planned'; font-weight: 500; color: var(--muted); }
+.hood-node.dim { opacity: 0.32; }
+.hood-node.lit { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
+.hood-node.picked { border-color: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 40%, transparent); }
+/* An app: its icon tile, its name in the display font, its kicker as a small tagline. Picked, it
+   gets a plain ink ring (its own color stays on the tile). */
+.hood-app { --c: var(--ink); gap: 12px; min-height: 64px; padding: 12px 14px; }
+.hood-app .icon-tile { position: relative; width: 42px; height: 42px; font-size: 21px; border-radius: 11px; }
+.hood-app .hood-name { font: 700 16px/1.2 var(--display); letter-spacing: -0.01em; }
+.hood-app .hood-sub { margin-top: 2px; font: 650 11px/1.4 var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 60%, var(--ink-2)); }
+.hood-app.is-bench { border-style: dashed; border-color: color-mix(in srgb, var(--workshop) 65%, var(--rule)); }
+.hood-wb {
+  position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 18px; height: 18px;
+  font-size: 10px; line-height: 1; background: var(--workshop); border: 2px solid var(--surface); border-radius: 50%;
+}
+.hood-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; padding-top: 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); }
+.hood-wb-key { display: inline-flex; align-items: center; gap: 6px; font: 650 12px/1.3 var(--label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--workshop); }
+.hood-wb-key i { display: grid; place-items: center; width: 14px; height: 14px; font-size: 8px; font-style: normal; background: var(--workshop); border-radius: 50%; }
+
+/* The path card: the picked app (or service, or kind) and its steps */
+.hood-path { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 22px; }
+.hood-path h3 { margin: 0 0 4px; font-size: 22px; font-weight: 750; }
+.hood-path-head { display: flex; align-items: center; gap: 12px; }
+.hood-path-head .icon-tile { width: 44px; height: 44px; font-size: 22px; border-radius: 12px; }
+.hood-path-head h3 { margin: 0; }
+.hood-path .kicker { display: inline-block; margin-top: 10px; }
+.hood-blurb { margin: 12px 0 0; color: var(--ink-2); }
+.hood-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.hood-chips li { --c: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font: 600 12.5px/1 var(--label); color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--rule); border-radius: 999px; }
+.hood-chips i { width: 8px; height: 8px; background: var(--c); border-radius: 2px; }
+.hood-steps { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.hood-steps li { position: relative; padding: 0 0 16px 40px; color: var(--ink-2); counter-increment: s; }
+.hood-steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px;
+  font: 700 13px/1 var(--display); color: var(--ink); background: var(--surface-2); border: 1px solid var(--rule); border-radius: 8px;
+}
+.hood-steps li:not(:last-child)::after { content: ''; position: absolute; left: 12.5px; top: 30px; bottom: 4px; width: 1.5px; background: var(--rule); }
+.hood-steps li:last-child { padding-bottom: 0; }
+.hood-steps b { font-weight: 600; color: var(--ink); }
+
+/* Phones and narrow windows: the columns stack and the wires hide; picking still lights cards */
+@media (max-width: 820px) {
+  .hood-panel { padding: 18px; }
+  .hood-diagram { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .hood-wires { display: none; }
+  .hood-col { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .hood-col.is-apps { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .hood-col-head { grid-column: 1 / -1; }
+  .hood-node .hood-sub { display: none; }
+  .hood-path { grid-template-columns: minmax(0, 1fr); }
+  .hood-hop { flex-basis: 100%; }
+  .hood-hop-arrow { flex-basis: 100%; height: 14px; transform: rotate(90deg); }
+}
+
 /* ---------- Contact (/contact/) ---------- */
 /* Three pills in the site's standard button style, full width in a centered column: Contact Me in
    orange (.button.primary), GitHub and LinkedIn in white (.button). */
@@ -983,6 +1104,13 @@ html.wipe-in body::after {
 :root[data-theme='blueprint'] .carousel-count { font-family: var(--label); }
 :root[data-theme='blueprint'] .mediocre-bar i.on { background: var(--ink); border-color: var(--ink); }
 :root[data-theme='blueprint'] .tablist .slide-ind { background: var(--ink); }
+:root[data-theme='blueprint'] .hood-panel,
+:root[data-theme='blueprint'] .hood-hop,
+:root[data-theme='blueprint'] .hood-legend button,
+:root[data-theme='blueprint'] .hood-node,
+:root[data-theme='blueprint'] .hood-chips li,
+:root[data-theme='blueprint'] .hood-steps li::before { border-style: dashed; }
+:root[data-theme='blueprint'] .hood-foot { border-top-style: dashed; }
 
 /* ---------- Privacy (/privacy/) ---------- */
 .privacy { padding-block: 32px 48px; max-width: 72ch; }
