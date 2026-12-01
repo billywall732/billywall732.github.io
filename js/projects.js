@@ -474,6 +474,178 @@ export const projects = [
 //   wallet/: Supabase for members (shared/store.js), navigator.clipboard, saveFile (Blob downloads), localStorage
 //   code-breaker/: an SVG score chart, localStorage. loop-lab/: Web Audio, localStorage
 
+// "Under the Hood" on Workshop (#under-the-hood): what each app talks to. Apps are listed by slug;
+// their name, icon, accent and kicker come from projects above. Each service sits in the middle
+// column (what runs the apps) or the right one (data and services) and has a type, which picks its
+// color. A wire is [from, to, the apps whose path it's on, planned?]; planned wires are dashed.
+// Steps may use <b> (fixed strings, shown as HTML). Keep it public-safe: no Worker script names,
+// Worker addresses, repo names, project IDs or anything about secrets, and never the wedding
+// site's domain.
+export const hood = {
+  types: {
+    worker: 'Cloudflare Worker',
+    job: 'Scheduled job',
+    data: 'Data',
+    api: 'Outside service',
+    ai: 'AI',
+    browser: 'Runs in the browser',
+  },
+  apps: [
+    { slug: 'snow-and-surf-report',
+      blurb: 'No server at all for the forecast. One scheduled job does the heavy lifting and leaves a file for the page to draw.',
+      steps: [
+        'Every hour a <b>GitHub Action</b> pulls free forecasts from <b>Open-Meteo</b> and <b>NOAA</b>, scores 76 mountains and 52 beaches 1 to 5, and writes one report file.',
+        'The page reads that file and draws the cards, charts and maps.',
+        'Sign in with Google and your profile saves to <b>Supabase</b>.',
+        'The same job sends morning alerts by <b>email and Web Push</b> when your conditions line up.',
+      ] },
+    { slug: 'fantasy-football',
+      blurb: 'A static page that rebuilds itself on a schedule, plus a small API for the thing a static page can’t do.',
+      steps: [
+        'A <b>GitHub Action</b> pulls scores and rosters from <b>ESPN</b> and the league’s ice tally from <b>Google Sheets</b> twice a day, and every hour on Sundays, then rebuilds the page.',
+        'The Refresh button asks the <b>Refresh API</b> to start that rebuild now. It holds the GitHub key, so the page never does.',
+        'Visits are counted by <b>GoatCounter</b>. The <b>Stats API</b> fetches those counts every 10 minutes and keeps them in <b>Cloudflare KV</b>.',
+        'Score emails go out from the same job.',
+      ] },
+    { slug: 'krillion-code-breaker',
+      blurb: 'The busiest path on the site: an API, a database, a scheduled job, a real browser and Claude.',
+      steps: [
+        'Press Run and the <b>Code Breaker API</b> claims the day in <b>D1</b>, so the bot can only dive once.',
+        'It starts a <b>GitHub Actions</b> job, which opens krillion.io in <b>headless Chrome</b> with Playwright.',
+        'For each prompt it asks <b>Claude</b> for one rare-but-valid answer and types it within 25 seconds.',
+        'Play-by-play and screenshots flow back to the API, and the page polls for them.',
+      ] },
+    { slug: 'contrail',
+      blurb: 'Mostly runs in the page. The server pieces are sign-in, saved trips, and Claude reading booking emails.',
+      steps: [
+        '<b>D3</b> draws the map from <b>OurAirports</b> data; <b>Nominatim</b> finds places by name.',
+        'Approved members sign in with Google and their trips save to <b>Supabase</b>.',
+        'Gmail import sends a booking email to the <b>Assistant API</b>, which checks you’re a member, caps daily use and asks <b>Claude</b> to pull out the flights and stays.',
+      ] },
+    { slug: 'wallet',
+      blurb: 'A rules engine in the page, with saved wallets and an Ask Claude feature behind the same Assistant API as Contrail.',
+      steps: [
+        'Every rule (renewals, 5/24, retention timing) runs in your browser.',
+        'Members’ wallets save to <b>Supabase</b>; the travel profile comes from Contrail.',
+        'Ask about your cards and the <b>Assistant API</b> sends the question to <b>Claude</b>, keeping the key off the page.',
+      ] },
+    { slug: 'budget-ledger',
+      blurb: 'The simplest wiring here: one HTML file and one database.',
+      steps: [
+        'One HTML file, no build step. Excel imports and charts run in your <b>browser</b>.',
+        'Sign in with Google and your ledger saves to <b>Supabase</b>, where security rules let only you read it.',
+      ] },
+    { slug: 'wall-wedding',
+      blurb: 'The one site here that runs fully on Cloudflare: a single Wedding API serves the guest pages and every wedding tool behind them.',
+      steps: [
+        '<b>Guest site:</b> the pages, travel guides and registry are files bundled into the <b>Wedding API</b>.',
+        '<b>Personal invites:</b> each household gets its own link, which opens a greeting by name.',
+        '<b>RSVP:</b> guests find their household and answer for everyone in it. Answers save to <b>Cloudflare D1</b>, a copy goes to <b>Google Sheets</b>, and <b>Resend</b> sends a personal confirmation email.',
+        '<b>Admin desk:</b> behind <b>Cloudflare Access</b> with Google sign-in. RSVP list and CSV export, visit stats from <b>GoatCounter</b>, site mode and link checks.',
+        '<b>Weekly check:</b> every Monday <b>Cloudflare Cron</b> wakes the API to test the outside links and back up to <b>Google Sheets</b>.',
+        '<b>Photo gallery:</b> guests upload and browse photos and videos, stored on <b>Cloudflare R2</b>.',
+      ] },
+    // On the workbench: a dashed outline and a wrench, listed last
+    { slug: 'wall-street-ledger', bench: true,
+      blurb: 'On the workbench. The dashed lines are the plan, not what’s live.',
+      steps: [
+        'Statement imports run in your <b>browser</b>.',
+        'A <b>Prices API</b> will fetch live prices from <b>Finnhub</b> and <b>CoinGecko</b> and keep those keys off the page.',
+        'Holdings will save to <b>Supabase</b>, like the other apps.',
+      ] },
+    { slug: 'loop-lab', bench: true,
+      blurb: 'On the workbench. Nothing leaves your browser.',
+      steps: ['Every sound is built with the <b>Web Audio API</b>, and patterns save in your browser.'] },
+  ],
+  mid: [
+    { id: 'refresh', type: 'worker', name: 'Refresh API', sub: 'Cloudflare Worker · starts a rebuild on demand' },
+    { id: 'actions', type: 'job', name: 'GitHub Actions', sub: 'Scheduled and on-demand jobs' },
+    { id: 'chrome', type: 'job', name: 'Headless Chrome', sub: 'Playwright, inside GitHub Actions' },
+    { id: 'codebreaker', type: 'worker', name: 'Code Breaker API', sub: 'Cloudflare Worker · Run button, once a day' },
+    { id: 'cron', type: 'job', name: 'Cloudflare Cron', sub: 'Timed runs for the Stats, Code Breaker and Wedding APIs' },
+    { id: 'stats', type: 'worker', name: 'Stats API', sub: 'Cloudflare Worker · visit counts every 10 min' },
+    { id: 'assistant', type: 'worker', name: 'Assistant API', sub: 'Cloudflare Worker · Claude calls, member check, daily cap' },
+    { id: 'prices', type: 'worker', name: 'Prices API', sub: 'Cloudflare Worker · keeps price keys private', planned: true },
+    { id: 'access', type: 'api', name: 'Cloudflare Access', sub: 'Google sign-in gate for the admin desk' },
+    { id: 'wedding-api', type: 'worker', name: 'Wedding API', sub: 'Cloudflare Worker · guest site, RSVPs, admin desk' },
+    { id: 'browser', type: 'browser', name: 'Your browser', sub: 'Web Audio, SheetJS, IndexedDB' },
+  ],
+  right: [
+    { id: 'weather', type: 'api', name: 'Open-Meteo + NOAA', sub: 'Snow, swell, tides, buoys' },
+    { id: 'notify', type: 'api', name: 'Email + Web Push', sub: 'Morning alerts and score emails' },
+    { id: 'espn', type: 'api', name: 'ESPN Fantasy', sub: 'Scores and rosters' },
+    { id: 'goatcounter', type: 'api', name: 'GoatCounter', sub: 'Cookie-free visit counts' },
+    { id: 'krillion', type: 'api', name: 'krillion.io', sub: 'Played in a real browser' },
+    { id: 'claude', type: 'ai', name: 'Claude API', sub: 'Reads emails, answers, plays' },
+    { id: 'cf-data', type: 'data', name: 'Cloudflare D1 + KV', sub: 'Small tables and caches' },
+    { id: 'supabase', type: 'data', name: 'Supabase', sub: 'Postgres and Google sign-in' },
+    { id: 'airports', type: 'api', name: 'OurAirports + Nominatim', sub: 'Airports and places' },
+    { id: 'markets', type: 'api', name: 'Finnhub + CoinGecko', sub: 'Live prices', planned: true },
+    { id: 'sheets', type: 'api', name: 'Google Sheets', sub: 'League ice tally, RSVP copy and backup' },
+    { id: 'resend', type: 'api', name: 'Resend', sub: 'RSVP confirmation emails' },
+    { id: 'r2', type: 'data', name: 'Cloudflare R2', sub: 'Guest photo and video gallery' },
+  ],
+  wires: [
+    ['snow-and-surf-report', 'actions', ['snow-and-surf-report']],
+    ['actions', 'weather', ['snow-and-surf-report']],
+    ['actions', 'notify', ['snow-and-surf-report', 'fantasy-football']],
+    ['snow-and-surf-report', 'supabase', ['snow-and-surf-report']],
+    ['fantasy-football', 'actions', ['fantasy-football']],
+    ['fantasy-football', 'refresh', ['fantasy-football']],
+    ['refresh', 'actions', ['fantasy-football']],
+    ['actions', 'espn', ['fantasy-football']],
+    ['actions', 'sheets', ['fantasy-football']],
+    ['fantasy-football', 'goatcounter', ['fantasy-football']],
+    ['cron', 'stats', ['fantasy-football']],
+    ['stats', 'goatcounter', ['fantasy-football']],
+    ['stats', 'cf-data', ['fantasy-football']],
+    ['krillion-code-breaker', 'codebreaker', ['krillion-code-breaker']],
+    ['codebreaker', 'cf-data', ['krillion-code-breaker']],
+    ['codebreaker', 'actions', ['krillion-code-breaker']],
+    ['actions', 'claude', ['krillion-code-breaker']],
+    ['actions', 'chrome', ['krillion-code-breaker']],
+    ['chrome', 'krillion', ['krillion-code-breaker']],
+    ['cron', 'codebreaker', ['krillion-code-breaker']],
+    ['contrail', 'supabase', ['contrail']],
+    ['contrail', 'airports', ['contrail']],
+    ['contrail', 'assistant', ['contrail']],
+    ['assistant', 'claude', ['contrail', 'wallet']],
+    ['assistant', 'cf-data', ['contrail', 'wallet']],
+    ['assistant', 'supabase', ['contrail', 'wallet']],
+    ['wallet', 'supabase', ['wallet']],
+    ['wallet', 'assistant', ['wallet']],
+    ['budget-ledger', 'supabase', ['budget-ledger']],
+    ['budget-ledger', 'browser', ['budget-ledger']],
+    ['wall-street-ledger', 'browser', ['wall-street-ledger']],
+    ['wall-street-ledger', 'prices', ['wall-street-ledger'], true],
+    ['prices', 'markets', ['wall-street-ledger'], true],
+    ['wall-street-ledger', 'supabase', ['wall-street-ledger'], true],
+    ['loop-lab', 'browser', ['loop-lab']],
+    ['wall-wedding', 'wedding-api', ['wall-wedding']],
+    ['wedding-api', 'cf-data', ['wall-wedding']],
+    ['wall-wedding', 'access', ['wall-wedding']],
+    ['cron', 'wedding-api', ['wall-wedding']],
+    ['wedding-api', 'goatcounter', ['wall-wedding']],
+    ['wedding-api', 'sheets', ['wall-wedding']],
+    ['wedding-api', 'resend', ['wall-wedding']],
+    ['wedding-api', 'r2', ['wall-wedding']],
+  ],
+};
+// Where each wire was checked (Nov 2026):
+//   contrail/: shared/store.js (Supabase), tools/build-airports.mjs (OurAirports), app.js (Nominatim),
+//     gmail.js (Gmail import posts to the Assistant API)
+//   wallet/: shared/store.js (Supabase), app.js askWallet via shared/ai.js (Assistant API)
+//   worker-ai/: wrangler.toml + src (Claude, a KV daily counter, the member check against Supabase)
+//   worker-stats/: wrangler.toml + src (a 10-minute cron, GoatCounter for this site and the league,
+//     summaries kept in KV). The league page itself only counts visits with GoatCounter; it never
+//     calls the Stats API, which serves the hidden /stats/ page.
+//   the league repo: fetch.mjs (ESPN, the ice tally from Google Sheets), notify.mjs (email), the
+//     refresh Worker (GitHub API), page templates (GoatCounter)
+//   the Krillion folders: worker wrangler.toml (crons, D1), runner (Playwright, Claude in answer.mjs)
+//   snow-surf-report, my-budget-ledger, portfolio-ledger, loop-lab/: as in the Toolkit note above
+//     (the Prices API and Supabase for Wall Street Ledger are planned, so dashed)
+//   Wall Wedding: its own private repo, taken as given (not checked here)
+
 // "Off the clock". rating is how good I am, out of 5. photos are the ones in
 // clockPhotos below that tapping the block shows (tap again for the next one).
 export const hobbies = [

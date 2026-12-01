@@ -1,7 +1,10 @@
-// The home page at /home/: two pages built from js/projects.js. Workshop (#workshop; #workbench and
-// #toolkit open its boxes) and Off the Clock (#about; #hobbies goes to Hobbies & Interests). The
+// The home page at /home/: two pages built from js/projects.js. Workshop (#workshop; #workbench,
+// #toolkit and #under-the-hood open its boxes) and Off the Clock (#about; #hobbies goes to Hobbies & Interests). The
 // address picks the page, so each can be linked to and the back button works.
 import { clockPhotos, hobbies, projects } from './projects.js';
+// hood is read off the whole module: a stale cached projects.js without it leaves Under the Hood
+// empty instead of stopping the page (a missing named import would)
+import * as data from './projects.js';
 import { $, accentStyle, actions, h, iconTile, markNav, preview, projectHref, setUpPage, spotlight, statusPill } from '/js/ui.js?v=3';
 
 const byStatus = (s) => projects.filter((p) => p.status === s);
@@ -53,6 +56,153 @@ $('.workshop-list').replaceChildren(...(workshop.length ? workshop.map((p) => h(
 $('.toolkit').replaceChildren(...projects.filter((p) => p.toolkit?.length).map((p) => h('section', { class: 'kit', style: accentStyle(p), 'aria-labelledby': `kit-${p.slug}` },
   h('h3', { id: `kit-${p.slug}` }, h('a', { href: projectHref(p) }, p.name)),
   h('ul', { class: 'kit-tools' }, p.toolkit.map((t) => h('li', {}, t))))));
+
+// ---------- Workshop, Under the Hood: what each app talks to ----------
+// Three columns of buttons (apps, what runs them, data and services) with curved wires drawn behind
+// them. Hovering or tapping an app lights its path; tapping a service lights the apps that use it;
+// a legend chip lights one kind. The path card below says what's picked.
+
+function drawHood({ types, apps, mid, right, wires }) {
+  const diagram = $('.hood-diagram'), svg = $('.hood-wires'), legend = $('.hood-legend'), card = $('.hood-path');
+  const nodes = {}; // id → its data, its button, kind ('app' or 'svc') and column (0, 1, 2)
+  const nodeText = (name, sub) => h('span', { class: 'hood-txt' }, h('span', { class: 'hood-name' }, name), h('span', { class: 'hood-sub' }, sub));
+
+  for (const a of apps) {
+    const p = projects.find((x) => x.slug === a.slug);
+    if (!p) continue;
+    const tile = iconTile(p);
+    if (a.bench) tile.append(h('span', { class: 'hood-wb' }, '🔧'));
+    const el = h('button', { type: 'button', class: `hood-node hood-app${a.bench ? ' is-bench' : ''}`, style: accentStyle(p), 'data-id': a.slug, 'aria-pressed': 'false', 'aria-label': `${p.name}${a.bench ? ', on the workbench' : ''}. Show its path` },
+      tile, nodeText(p.name, p.kicker));
+    $('.hood-col.is-apps').append(el);
+    nodes[a.slug] = { ...a, p, el, kind: 'app', col: 0 };
+  }
+  for (const [list, col] of [[mid, 1], [right, 2]]) for (const n of list) {
+    const el = h('button', { type: 'button', class: `hood-node${n.planned ? ' is-planned' : ''}`, style: `--c:var(--t-${n.type})`, 'data-id': n.id, 'aria-pressed': 'false', 'aria-label': `${n.name}${n.planned ? ' (planned)' : ''}: ${n.sub}. Show which apps use it` },
+      h('span', { class: 'hood-dot', 'aria-hidden': 'true' }), nodeText(n.name, n.sub));
+    $(col === 1 ? '.hood-col.is-mid' : '.hood-col.is-right').append(el);
+    nodes[n.id] = { ...n, el, kind: 'svc', col };
+  }
+
+  // Each wire takes the color of the kind of thing it leads to
+  const edges = wires.filter(([from, to]) => nodes[from] && nodes[to]).map(([from, to, users, planned]) => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.style.cssText = `--c:var(--t-${nodes[to].type})`;
+    if (planned) path.classList.add('is-planned');
+    svg.append(path);
+    return { from, to, users, planned: !!planned, path };
+  });
+  const usersOf = (id) => [...new Set(edges.filter((e) => e.from === id || e.to === id).flatMap((e) => e.users))].filter((u) => nodes[u]);
+
+  legend.replaceChildren(...[...Object.entries(types), ['planned', 'Planned']].map(([kind, label]) => h('li', {},
+    h('button', { type: 'button', 'data-kind': kind, 'aria-pressed': 'false', style: `--c:var(${kind === 'planned' ? '--muted' : `--t-${kind}`})` },
+      h('span', { class: `hood-sw${kind === 'planned' ? ' is-dashed' : ''}`, 'aria-hidden': 'true' }), label))));
+
+  // From the right edge of one card to the left edge of the next column's, as a soft S; within one
+  // column (Refresh API → GitHub Actions) it bulges out to the right and back
+  function draw() {
+    if (!diagram.offsetWidth || getComputedStyle(svg).display === 'none') return;
+    const box = diagram.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    for (const e of edges) {
+      const a = nodes[e.from], b = nodes[e.to];
+      const ra = a.el.getBoundingClientRect(), rb = b.el.getBoundingClientRect();
+      const x1 = ra.right - box.left, y1 = ra.top + ra.height / 2 - box.top, y2 = rb.top + rb.height / 2 - box.top;
+      const same = a.col === b.col;
+      const x2 = (same ? rb.right : rb.left) - box.left;
+      const k1 = same ? 34 : (x2 - x1) / 2, k2 = same ? 34 : -(x2 - x1) / 2;
+      e.path.setAttribute('d', `M${x1} ${y1}C${x1 + k1} ${y1} ${x2 + k2} ${y2} ${x2} ${y2}`);
+    }
+  }
+
+  let sel = { kind: 'app', id: apps[0].slug };
+  function apply() {
+    const litNodes = new Set(), litEdges = new Set();
+    const light = (e) => { litEdges.add(e); litNodes.add(e.from); litNodes.add(e.to); };
+    if (sel.kind === 'app') {
+      for (const e of edges) if (e.users.includes(sel.id)) light(e);
+      litNodes.add(sel.id);
+    } else if (sel.kind === 'svc') {
+      // Walk back from the service to every app that reaches it, then one step forward
+      const seen = new Set([sel.id, ...usersOf(sel.id)]), queue = [sel.id];
+      while (queue.length) {
+        const at = queue.shift();
+        for (const e of edges) if (e.to === at) { litEdges.add(e); if (!seen.has(e.from)) { seen.add(e.from); queue.push(e.from); } }
+      }
+      for (const e of edges) if (e.from === sel.id) { litEdges.add(e); seen.add(e.to); }
+      for (const id of seen) litNodes.add(id);
+    } else {
+      const hit = (n) => (sel.id === 'planned' ? n.planned : n.type === sel.id);
+      for (const e of edges) if (sel.id === 'planned' ? e.planned : hit(nodes[e.from]) || hit(nodes[e.to])) light(e);
+      for (const [id, n] of Object.entries(nodes)) if (n.kind === 'svc' && hit(n)) litNodes.add(id);
+    }
+    for (const [id, n] of Object.entries(nodes)) {
+      const picked = sel.kind !== 'type' && id === sel.id;
+      n.el.classList.toggle('dim', !litNodes.has(id));
+      n.el.classList.toggle('lit', n.kind === 'svc' && litNodes.has(id));
+      n.el.classList.toggle('picked', picked);
+      n.el.setAttribute('aria-pressed', String(picked));
+    }
+    for (const e of edges) { e.path.classList.toggle('on', litEdges.has(e)); e.path.classList.toggle('off', !litEdges.has(e)); }
+    for (const b of legend.querySelectorAll('button')) b.setAttribute('aria-pressed', String(sel.kind === 'type' && b.dataset.kind === sel.id));
+    fillCard();
+  }
+
+  const chip = (n) => h('li', { style: `--c:var(--t-${n.type})` }, h('i', { 'aria-hidden': 'true' }), n.planned ? `${n.name} (planned)` : n.name);
+  function fillCard() {
+    card.style.cssText = '';
+    if (sel.kind === 'app') {
+      const a = nodes[sel.id], p = a.p;
+      const used = [...new Set(edges.filter((e) => e.users.includes(sel.id)).flatMap((e) => [e.from, e.to]))].filter((id) => nodes[id].kind === 'svc');
+      const steps = a.steps.map((s) => { const li = h('li'); li.innerHTML = s; return li; }); // fixed strings from projects.js
+      card.style.cssText = accentStyle(p);
+      card.replaceChildren(
+        h('div', {},
+          h('div', { class: 'hood-path-head' }, iconTile(p), h('h3', {}, p.name)),
+          h('span', { class: 'kicker' }, a.bench ? `${p.kicker} · Workbench` : p.kicker),
+          h('p', { class: 'hood-blurb' }, a.blurb),
+          h('ul', { class: 'hood-chips', 'aria-label': 'Uses' }, used.map((id) => chip(nodes[id])))),
+        h('ol', { class: 'hood-steps' }, steps));
+    } else if (sel.kind === 'svc') {
+      const n = nodes[sel.id];
+      card.replaceChildren(
+        h('div', {}, h('p', { class: 'eyebrow' }, types[n.type]), h('h3', {}, n.name), h('p', { class: 'hood-blurb' }, `${n.sub}${n.planned ? '. Planned, not live yet.' : '.'}`)),
+        h('div', {}, h('p', { class: 'eyebrow' }, 'Used by'), h('ul', { class: 'hood-chips' }, usersOf(n.id).map((id) => h('li', {}, `${nodes[id].p.icon} ${nodes[id].p.name}`)))));
+    } else {
+      const list = Object.values(nodes).filter((n) => n.kind === 'svc' && (sel.id === 'planned' ? n.planned : n.type === sel.id));
+      card.replaceChildren(
+        h('div', {}, h('p', { class: 'eyebrow' }, 'Showing'), h('h3', {}, sel.id === 'planned' ? 'Planned' : types[sel.id]), h('p', { class: 'hood-blurb' }, `${list.length} on the site.`)),
+        h('div', {}, h('ul', { class: 'hood-chips' }, list.map(chip))));
+    }
+  }
+
+  // Picking the same thing again does nothing, so the path card isn't read out again on every hover
+  const select = (next) => { if (next.kind !== sel.kind || next.id !== sel.id) { sel = next; apply(); } };
+  const canHover = matchMedia('(hover: hover)');
+  diagram.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.hood-node');
+    if (b) select({ kind: nodes[b.dataset.id].kind, id: b.dataset.id });
+  });
+  diagram.addEventListener('mouseover', (ev) => {
+    const b = ev.target.closest('.hood-app');
+    if (b && canHover.matches) select({ kind: 'app', id: b.dataset.id });
+  });
+  legend.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    // The same chip again goes back to the first app
+    select(sel.kind === 'type' && sel.id === b.dataset.kind ? { kind: 'app', id: apps[0].slug } : { kind: 'type', id: b.dataset.kind });
+  });
+
+  // Redraw when anything moves: the box opening, a resize, a theme's font, the web fonts arriving
+  const ro = new ResizeObserver(draw);
+  ro.observe(diagram);
+  for (const n of Object.values(nodes)) ro.observe(n.el);
+  document.fonts?.ready.then(draw);
+  apply();
+  draw();
+}
+if (data.hood) drawHood(data.hood);
 
 // ---------- Off the clock, About: photos, the two numbers, the line through How it got here ----------
 
@@ -267,7 +417,7 @@ function startPhotos() {
 // and Off the Clock links say which page is open.
 
 const SECTIONS = {
-  work: { title: 'Workshop', views: ['workshop', 'workbench', 'toolkit'] },
+  work: { title: 'Workshop', views: ['workshop', 'workbench', 'toolkit', 'under-the-hood'] },
   clock: { title: 'Off the Clock', views: ['about', 'hobbies'] },
 };
 // Links from before (and the Off the Clock link); the old tabs go to the box or part they became
@@ -304,8 +454,8 @@ function show(name, { scroll = false } = {}) {
   countView(name);
 }
 
-// The boxes on the Workshop page (the workbench and the Toolkit): each opens and closes its panel
-const boxes = Object.fromEntries(['workbench', 'toolkit'].map((id) => {
+// The boxes on the Workshop page (the workbench, the Toolkit and Under the Hood): each opens and closes its panel
+const boxes = Object.fromEntries(['workbench', 'toolkit', 'under-the-hood'].map((id) => {
   const btn = $(`[aria-controls="${id}"]`), panel = $(`#${id}`);
   const set = (open) => { btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; };
   btn.addEventListener('click', () => {
