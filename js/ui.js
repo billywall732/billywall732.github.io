@@ -47,13 +47,18 @@ export const statusPill = (p) => h('span', { class: `status is-${p.status}` }, S
 const TAB = { live: 'workshop', rough: 'workbench', workshop: 'workbench' };
 export const tabHref = (p) => `/home/#${TAB[p.status] ?? 'workshop'}`;
 
+// A live project with no public link (Wall Wedding: guests get their own invite)
+const isPrivate = (p) => p.status === 'live' && !p.url;
+
 // Open App / Learn More / See the Code. Workshop projects get "Coming soon" and
 // "Follow along" instead of links that go nowhere; follow: false hides "Follow along".
+// A private live project gets no Open App button at all.
 // code: false leaves out See the Code and Follow along (the home page cards).
 export function actions(p, { learnMore = true, code = true } = {}) {
   return h('div', { class: 'project-actions' },
     p.url
       ? h('a', { class: 'button primary small', href: p.url }, 'Open App ', h('span', { 'aria-hidden': 'true' }, '↗'))
+      : isPrivate(p) ? null
       : h('span', { class: 'button small is-soon', 'aria-disabled': 'true' }, 'Coming soon'),
     learnMore ? h('a', { class: 'button small', href: projectHref(p) }, 'Learn More', h('span', { class: 'sr' }, ` about ${p.name}`)) : null,
     !code ? null
@@ -67,10 +72,10 @@ export function actions(p, { learnMore = true, code = true } = {}) {
 export function preview(p, { link = true } = {}) {
   const bar = h('div', { class: 'frame-bar', 'aria-hidden': 'true' },
     h('span', { class: 'frame-dots' }, h('i'), h('i'), h('i')),
-    h('span', { class: 'frame-url' }, p.url ? `offthewall.dev${p.url.split('?')[0]}` : 'coming soon'));
+    h('span', { class: 'frame-url' }, p.url ? `offthewall.dev${p.url.split('?')[0]}` : isPrivate(p) ? '' : 'coming soon'));
   const body = p.image
     ? h('img', { src: p.image, alt: `The ${p.name} cover page`, width: '1280', height: '800', loading: 'lazy', decoding: 'async' })
-    : placeholder(p.art);
+    : placeholder(p.art, isPrivate(p) ? 'Private · invite only' : 'Under construction');
   const frame = h('div', { class: 'frame' }, bar, body);
   return link && p.url ? h('a', { class: 'frame-link', href: p.url, tabindex: '-1', 'aria-hidden': 'true' }, frame) : h('div', { class: 'frame-link' }, frame);
 }
@@ -117,10 +122,10 @@ const ART = {
     <circle class="a-dot" cx="40" cy="40" r="3"/><circle class="a-dot" cx="270" cy="112" r="2.5"/>`,
 };
 
-function placeholder(art = 'chart') {
+function placeholder(art = 'chart', label = 'Under construction') {
   const box = h('div', { class: 'frame-placeholder', 'aria-hidden': 'true' });
   box.innerHTML = `<svg viewBox="0 0 300 190" class="ph-art">${ART[art] ?? ART.chart}</svg>`;
-  box.append(h('span', { class: 'ph-label' }, 'Under construction'));
+  box.append(h('span', { class: 'ph-label' }, label));
   return box;
 }
 

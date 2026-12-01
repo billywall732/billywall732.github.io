@@ -188,7 +188,7 @@ export const projects = [
       'Plain JavaScript with no framework and no build step. Every rule (renewals, 5/24, retention timing) is ordinary code that runs in the page.',
       'Cards can be filled in from a catalog of common cards. Terms change often, so it says to check the issuer.',
       'The travel profile comes straight from Contrail, so card advice can weigh where you actually fly and stay. Approved members sign in with Google and their wallet saves to their account.',
-      'For approved users, Claude will research cards and answer questions about their wallet, through a small server that keeps the API key off the page and caps daily use.',
+      'Approved members can ask Claude about their cards and their wallet, through a small server that keeps the API key off the page and caps daily use.',
     ],
     status: 'live',
     statusNote: 'Live: a demo with sample data for everyone, and saved data for approved members.',
@@ -324,7 +324,7 @@ export const projects = [
       'One Cloudflare Worker serves the whole site: the schedule, travel guides, places to stay and the registry.',
       'Each household gets its own invite link. Guests answer for everyone in their household on a custom RSVP form and get a personal confirmation email.',
       'An admin desk behind a Google sign-in shows every RSVP, with a CSV export and visit stats.',
-      'A photo gallery where guests can upload and browse photos and videos.',
+      'A photo gallery where guests can upload and browse photos and videos, opening in the wedding month.',
     ],
     status: 'live',
     statusNote: 'Live for our guests.',
@@ -336,6 +336,7 @@ export const projects = [
     toolkit: ['Astro', 'Cloudflare Workers', 'Cloudflare D1', 'Resend', 'Google Sheets', 'Cloudflare Access'],
     url: null,
     code: null,
+    follow: false, // private repo, and guests get their own invite link
     image: null,
     art: 'wedding',
   },
@@ -547,7 +548,7 @@ export const hood = {
         '<b>RSVP:</b> guests find their household and answer for everyone in it. Answers save to <b>Cloudflare D1</b>, a copy goes to <b>Google Sheets</b>, and <b>Resend</b> sends a personal confirmation email.',
         '<b>Admin desk:</b> behind <b>Cloudflare Access</b> with Google sign-in. RSVP list and CSV export, visit stats from <b>GoatCounter</b>, site mode and link checks.',
         '<b>Weekly check:</b> every Monday <b>Cloudflare Cron</b> wakes the API to test the outside links and back up to <b>Google Sheets</b>.',
-        '<b>Photo gallery:</b> guests upload and browse photos and videos, stored on <b>Cloudflare R2</b>.',
+        '<b>Photo gallery:</b> opens in the wedding month. Guests will upload and browse photos and videos, stored on <b>Cloudflare R2</b>.',
       ] },
     // On the workbench: a dashed outline and a wrench, listed last
     { slug: 'wall-street-ledger', bench: true,
@@ -589,7 +590,7 @@ export const hood = {
     { id: 'markets', type: 'api', name: 'Finnhub + CoinGecko', sub: 'Live prices', planned: true },
     { id: 'sheets', type: 'api', name: 'Google Sheets', sub: 'League ice tally, RSVP copy and backup' },
     { id: 'resend', type: 'api', name: 'Resend', sub: 'RSVP confirmation emails' },
-    { id: 'r2', type: 'data', name: 'Cloudflare R2', sub: 'Guest photo and video gallery' },
+    { id: 'r2', type: 'data', name: 'Cloudflare R2', sub: 'Photo gallery · opens in the wedding month' },
   ],
   wires: [
     ['snow-and-surf-report', 'actions', ['snow-and-surf-report']],
@@ -635,7 +636,7 @@ export const hood = {
     ['wedding-api', 'goatcounter', ['wall-wedding']],
     ['wedding-api', 'sheets', ['wall-wedding']],
     ['wedding-api', 'resend', ['wall-wedding']],
-    ['wedding-api', 'r2', ['wall-wedding']],
+    ['wedding-api', 'r2', ['wall-wedding'], true], // the gallery opens in the wedding month
   ],
 };
 // Where each wire was checked (Nov 2026):
@@ -652,7 +653,8 @@ export const hood = {
 //   snow-surf-report, my-budget-ledger, portfolio-ledger, loop-lab/: as in the Toolkit note above.
 //     portfolio-ledger saves to Google Drive today and has no Supabase code yet, so no Supabase wire;
 //     its Prices API is planned, so dashed
-//   Wall Wedding: its own private repo, taken as given (not checked here)
+//   Wall Wedding: its own private repo. Its gallery storage (R2) is switched on in the wedding month,
+//     so that wire is dashed
 
 // "Off the clock". rating is how good I am, out of 5. photos are the ones in
 // clockPhotos below that tapping the block shows (tap again for the next one).

@@ -5,7 +5,7 @@ import { clockPhotos, hobbies, projects } from './projects.js';
 // hood is read off the whole module: a stale cached projects.js without it leaves Under the Hood
 // empty instead of stopping the page (a missing named import would)
 import * as data from './projects.js';
-import { $, accentStyle, actions, h, iconTile, markNav, preview, projectHref, setUpPage, spotlight, statusPill } from '/js/ui.js?v=3';
+import { $, accentStyle, actions, h, iconTile, markNav, preview, projectHref, setUpPage, spotlight, statusPill } from '/js/ui.js?v=4';
 
 const byStatus = (s) => projects.filter((p) => p.status === s);
 

@@ -4,7 +4,7 @@
 import { connectStore, store } from '/shared/store.js?v=4';
 import { airlineName, airport, deriveTrip, loadAirports, nightsOf, RENTAL } from '/shared/trips.js';
 import { PAY_LABEL } from '/shared/travel.js';
-import { demoBanner, setUpApp } from '/shared/app-shell.js?v=8';
+import { demoBanner, setUpApp } from '/shared/app-shell.js?v=10';
 import { contrailDemo } from '/contrail/demo-data.js';
 
 setUpApp();
