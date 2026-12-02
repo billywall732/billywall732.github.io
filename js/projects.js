@@ -457,6 +457,42 @@ export const projects = [
     image: null,
     art: 'boat',
   },
+  {
+    slug: 'signal-doctor',
+    name: 'Signal Doctor',
+    kicker: 'Chat App',
+    icon: '🩺',
+    accent: '#8fcc3d',
+    tagline: 'A bilingual chat that walks friends and family through Wi-Fi, internet and phone fixes, one step at a time.',
+    blurb: 'A phone-friendly chat in English and Spanish that helps friends and family fix slow Wi-Fi, a dead internet connection or bad cell service. It asks a couple of plain questions, then gives one step at a time.',
+    highlights: [
+      'Tap a button or type the problem in your own words, in English or Spanish',
+      'One step at a time, with “Show me how” and “Why?” on every step',
+      'When it can’t fix it, a summary to copy and text to me',
+    ],
+    why: 'I’m the family’s tech support. Most calls are the same handful of Wi-Fi, internet and phone fixes, so I wanted something that walks people through them the way I would, in English or Spanish, before they call me.',
+    how: [
+      'Every fix is a step-by-step playbook I wrote, so the steps never come from AI.',
+      'A small language model on the server matches what you type to the right playbook. Claude only steps in when it isn’t sure.',
+      'Side questions get short answers from public FCC and OpenWrt guides, with links to the source.',
+      'Nothing is stored: each chat lives in memory and is gone when you close it.',
+    ],
+    status: 'live',
+    statusNote: 'Self-hosted for now, so it may be offline at times. Moving to a free Hugging Face Space later.',
+    updated: '2026-12-01',
+    next: [
+      'Test it against real conversations in both languages',
+      'Try it with family on their phones',
+      'Put it online',
+    ],
+    tags: ['Python', 'LangGraph', 'Claude API', 'Gradio'],
+    toolkit: ['LangGraph', 'LlamaIndex', 'Chroma', 'Gradio', 'Claude API', 'Hugging Face'],
+    url: 'https://signal.offthewall.dev',
+    code: 'https://github.com/billywall732/signal-doctor',
+    follow: false,
+    image: null,
+    art: 'steps',
+  },
 ];
 
 // About each project's toolkit (the Toolkit box on Workshop): six tools at most. Only tools found
@@ -478,6 +514,9 @@ export const projects = [
 //   the wedding repo (private): Astro, one Cloudflare Worker with D1, Resend email, Google Sheets
 //     backup, Cloudflare Access for the admin desk
 //   code-breaker/: an SVG score chart, localStorage. loop-lab/: Web Audio, localStorage
+//   signal-doctor (local folder, no remote yet): signal_doctor/graph (LangGraph), signal_doctor/rag
+//     (LlamaIndex + Chroma, Hugging Face e5 embeddings), signal_doctor/llm.py + rag/router.py (Claude API),
+//     app.py (Gradio). Hosting on Hugging Face Spaces is planned, not deployed yet (Dec 2026)
 
 // "Under the Hood" on Workshop (#under-the-hood): what each app talks to. Apps are listed by slug;
 // their name, icon, accent and kicker come from projects above. Each service sits in the middle

@@ -6,8 +6,8 @@
 import { connectStore, readAppData, store } from '/shared/store.js?v=4';
 import { airlineName, AIRLINES, airport, deriveTrip, destOf as destFrom, loadAirports, localToUtc, miles, nightsOf, placeName, RENTAL, tzOffsetMin } from '/shared/trips.js';
 import { PAY_LABEL } from '/shared/travel.js';
-import { demoBanner, saveFile, setUpApp } from '/shared/app-shell.js?v=11';
-import { nextTheme, themeLabel } from '/js/ui.js?v=5';
+import { demoBanner, saveFile, setUpApp } from '/shared/app-shell.js?v=12';
+import { nextTheme, themeLabel } from '/js/ui.js?v=6';
 import { addDays, isoDate } from '/shared/seed.js';
 import { contrailDemo } from '/contrail/demo-data.js';
 import { walletDemo } from '/wallet/demo-data.js?v=3';
