@@ -1,7 +1,7 @@
 // Shared by every page: the element builder, the color-mode and board-cursor
 // buttons in the header, the footer strip, and the bits of a project that show
 // up on both the home page and its own page.
-import { contact, projects } from './projects.js?v=3';
+import { contact, projects } from './projects.js?v=4';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 

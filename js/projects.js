@@ -490,8 +490,7 @@ export const projects = [
     url: 'https://signal.offthewall.dev',
     code: 'https://github.com/billywall732/signal-doctor',
     follow: false,
-    image: null,
-    art: 'steps',
+    image: '/img/signal-doctor.webp',
   },
 ];
 

@@ -3,7 +3,7 @@
 // straight from Contrail's trips and stays, and members ask Claude through the AI Worker
 // (shared/ai.js); the demo shows a sample conversation instead.
 import { connectStore, readAppData, store } from "/shared/store.js?v=4";
-import { demoBanner, saveFile, setUpApp } from "/shared/app-shell.js?v=12";
+import { demoBanner, saveFile, setUpApp } from "/shared/app-shell.js?v=13";
 import { airport, deriveTrip, loadAirports } from "/shared/trips.js";
 import { travelSummary } from "/shared/travel.js";
 import { askWallet } from "/shared/ai.js?v=1";

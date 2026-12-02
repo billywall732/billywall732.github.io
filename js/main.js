@@ -1,11 +1,11 @@
 // The home page at /home/: two pages built from js/projects.js. Workshop (#workshop; #workbench,
 // #toolkit and #under-the-hood open its boxes) and Off the Clock (#about; #hobbies goes to Hobbies & Interests). The
 // address picks the page, so each can be linked to and the back button works.
-import { clockPhotos, hobbies, projects } from './projects.js?v=3';
+import { clockPhotos, hobbies, projects } from './projects.js?v=4';
 // hood is read off the whole module: a stale cached projects.js without it leaves Under the Hood
 // empty instead of stopping the page (a missing named import would)
-import * as data from './projects.js?v=3';
-import { $, accentStyle, actions, h, iconTile, markNav, preview, projectHref, setUpPage, spotlight, statusPill } from '/js/ui.js?v=6';
+import * as data from './projects.js?v=4';
+import { $, accentStyle, actions, h, iconTile, markNav, preview, projectHref, setUpPage, spotlight, statusPill } from '/js/ui.js?v=7';
 
 const byStatus = (s) => projects.filter((p) => p.status === s);
 
