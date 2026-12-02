@@ -1,7 +1,7 @@
 // What every app page shares: the site's header and footer behavior (color mode, board cursor,
 // footer strip) and the demo banner. The header and footer HTML are copied into the app pages
 // that have them from home/index.html by tools/make-pages.mjs (Contrail has neither).
-import { nextTheme, setUpPage, themeLabel } from '/js/ui.js?v=4';
+import { nextTheme, setUpPage, themeLabel } from '/js/ui.js?v=6';
 import { config } from '/shared/config.js?v=2';
 import { store } from '/shared/store.js?v=4';
 import { loadAuth } from './auth-loader.js';

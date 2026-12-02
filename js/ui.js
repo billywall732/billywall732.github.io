@@ -1,7 +1,7 @@
 // Shared by every page: the element builder, the color-mode and board-cursor
 // buttons in the header, the footer strip, and the bits of a project that show
 // up on both the home page and its own page.
-import { contact, projects } from './projects.js';
+import { contact, projects } from './projects.js?v=3';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -72,7 +72,7 @@ export function actions(p, { learnMore = true, code = true } = {}) {
 export function preview(p, { link = true } = {}) {
   const bar = h('div', { class: 'frame-bar', 'aria-hidden': 'true' },
     h('span', { class: 'frame-dots' }, h('i'), h('i'), h('i')),
-    h('span', { class: 'frame-url' }, p.url ? `offthewall.dev${p.url.split('?')[0]}` : isPrivate(p) ? '' : 'coming soon'));
+    h('span', { class: 'frame-url' }, p.url ? `offthewall.dev${p.url.split('?')[0]}`.replace(/^offthewall\.devhttps?:\/\//, '') : isPrivate(p) ? '' : 'coming soon'));
   const body = p.image
     ? h('img', { src: p.image, alt: `The ${p.name} cover page`, width: '1280', height: '800', loading: 'lazy', decoding: 'async' })
     : placeholder(p.art, isPrivate(p) ? 'Private · invite only' : 'Under construction');
