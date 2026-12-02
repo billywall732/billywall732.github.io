@@ -486,7 +486,7 @@ export const projects = [
       'Put it online',
     ],
     tags: ['Python', 'LangGraph', 'Claude API', 'Gradio'],
-    toolkit: ['LangGraph', 'LlamaIndex', 'Chroma', 'Gradio', 'Claude API', 'Hugging Face'],
+    toolkit: ['LangGraph', 'LlamaIndex + Chroma', 'e5 + BM25 hybrid search', 'scikit-learn router', 'Claude API', 'Gradio + Cloudflare Tunnel'],
     url: 'https://signal.offthewall.dev',
     code: 'https://github.com/billywall732/signal-doctor',
     follow: false,
@@ -514,9 +514,10 @@ export const projects = [
 //   the wedding repo (private): Astro, one Cloudflare Worker with D1, Resend email, Google Sheets
 //     backup, Cloudflare Access for the admin desk
 //   code-breaker/: an SVG score chart, localStorage. loop-lab/: Web Audio, localStorage
-//   signal-doctor (local folder, no remote yet): signal_doctor/graph (LangGraph), signal_doctor/rag
-//     (LlamaIndex + Chroma, Hugging Face e5 embeddings), signal_doctor/llm.py + rag/router.py (Claude API),
-//     app.py (Gradio). Hosting on Hugging Face Spaces is planned, not deployed yet (Dec 2026)
+//   signal-doctor (Dec 2026): signal_doctor/graph (LangGraph), signal_doctor/rag (LlamaIndex + Chroma,
+//     multilingual-e5-small embeddings, rank-bm25 hybrid search in retriever.py, a scikit-learn router in
+//     router.py), signal_doctor/llm.py (Claude Haiku, fallback only), app.py (Gradio). Served from a
+//     self-hosted PC through a Cloudflare Tunnel (start-public.bat); a free Hugging Face Space comes later
 
 // "Under the Hood" on Workshop (#under-the-hood): what each app talks to. Apps are listed by slug;
 // their name, icon, accent and kicker come from projects above. Each service sits in the middle
@@ -533,6 +534,7 @@ export const hood = {
     api: 'Outside service',
     ai: 'AI',
     browser: 'Runs in the browser',
+    server: 'Self-hosted server',
   },
   apps: [
     { slug: 'snow-and-surf-report',
@@ -589,6 +591,15 @@ export const hood = {
         '<b>Weekly check:</b> every Monday <b>Cloudflare Cron</b> wakes the API to test the outside links and back up to <b>Google Sheets</b>.',
         '<b>Photo gallery:</b> opens in the wedding month. Guests will upload and browse photos and videos, stored on <b>Cloudflare R2</b>.',
       ] },
+    { slug: 'signal-doctor',
+      blurb: 'The one app here with its own server: a Python chat on a self-hosted PC, reached through a Cloudflare Tunnel.',
+      steps: [
+        '<b>Cloudflare Tunnel</b> connects signal.offthewall.dev to the <b>Signal Doctor server</b>, and a password keeps it to friends and family.',
+        'Tap a button or type the problem in English or Spanish. A <b>scikit-learn</b> router, using <b>multilingual-e5-small</b> embeddings, matches it to one of my playbooks.',
+        '<b>LangGraph</b> walks that playbook one step at a time in a <b>Gradio</b> chat. Every step comes from a playbook I wrote, never from AI.',
+        'Only when a question falls outside the playbooks does <b>Claude Haiku</b> answer, from public FCC and OpenWrt guides found with BM25 + vector hybrid search in <b>LlamaIndex</b> and <b>Chroma</b>. A daily cap limits Claude calls.',
+        'Provider pages are linked, never copied. No conversation is stored: each chat lives in memory and is gone when you close it.',
+      ] },
     // On the workbench: a dashed outline and a wrench, listed last
     { slug: 'wall-street-ledger', bench: true,
       blurb: 'On the workbench. The dashed lines are the plan, not what’s live.',
@@ -613,6 +624,8 @@ export const hood = {
     { id: 'access', type: 'api', name: 'Cloudflare Access', sub: 'Google sign-in gate for the admin desk' },
     { id: 'wedding-api', type: 'worker', name: 'Wedding API', sub: 'Cloudflare Worker · guest site, RSVPs, admin desk' },
     { id: 'browser', type: 'browser', name: 'Your browser', sub: 'Web Audio, SheetJS, IndexedDB' },
+    { id: 'tunnel', type: 'api', name: 'Cloudflare Tunnel', sub: 'Password gate in front of a self-hosted server' },
+    { id: 'sd-server', type: 'server', name: 'Signal Doctor server', sub: 'Python, LangGraph and Gradio on a self-hosted PC' },
   ],
   right: [
     { id: 'weather', type: 'api', name: 'Open-Meteo + NOAA', sub: 'Snow, swell, tides, buoys' },
@@ -630,6 +643,7 @@ export const hood = {
     { id: 'sheets', type: 'api', name: 'Google Sheets', sub: 'League ice tally, RSVP copy and backup' },
     { id: 'resend', type: 'api', name: 'Resend', sub: 'RSVP confirmation emails' },
     { id: 'r2', type: 'data', name: 'Cloudflare R2', sub: 'Photo gallery · opens in the wedding month' },
+    { id: 'chroma', type: 'data', name: 'Chroma + e5', sub: 'FCC and OpenWrt passages, on the same server' },
   ],
   wires: [
     ['snow-and-surf-report', 'actions', ['snow-and-surf-report']],
@@ -676,6 +690,10 @@ export const hood = {
     ['wedding-api', 'sheets', ['wall-wedding']],
     ['wedding-api', 'resend', ['wall-wedding']],
     ['wedding-api', 'r2', ['wall-wedding'], true], // the gallery opens in the wedding month
+    ['signal-doctor', 'tunnel', ['signal-doctor']],
+    ['tunnel', 'sd-server', ['signal-doctor']],
+    ['sd-server', 'chroma', ['signal-doctor']],
+    ['sd-server', 'claude', ['signal-doctor']],
   ],
 };
 // Where each wire was checked (Nov 2026):
@@ -692,6 +710,8 @@ export const hood = {
 //   snow-surf-report, my-budget-ledger, portfolio-ledger, loop-lab/: as in the Toolkit note above.
 //     portfolio-ledger saves to Google Drive today and has no Supabase code yet, so no Supabase wire;
 //     its Prices API is planned, so dashed
+//   signal-doctor: as in the Toolkit note above. Claude is called from signal_doctor/llm.py only when a
+//     question is off-script, capped per session and per day (SD_DAILY_LLM_CALLS)
 //   Wall Wedding: its own private repo. Its gallery storage (R2) is switched on in the wedding month,
 //     so that wire is dashed
 

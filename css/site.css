@@ -930,9 +930,9 @@ footer.wrap { margin-top: 72px; }
    them → data and services, with curved wires drawn behind the cards) and a path card. Wires and
    dots take their color from the kind of thing they lead to (--t-*); an app's own color stays on
    its icon tile, its tagline and the path card's kicker. */
-:root, :root[data-theme='dark'] { --t-worker: #ff9f5a; --t-job: #5fd38d; --t-data: #3dd6c6; --t-api: #8fb3ff; --t-ai: #c9a7ff; --t-browser: #a9a396; }
-:root[data-theme='light'] { --t-worker: #a8480a; --t-job: #17803f; --t-data: #0f8a7e; --t-api: #2f5fb8; --t-ai: #6c3fc4; --t-browser: #6d6960; }
-:root[data-theme='blueprint'] { --t-worker: #ffc59e; --t-job: #9ff0c0; --t-data: #8ff0e2; --t-api: #d6e6ff; --t-ai: #ecdcff; --t-browser: #c9dbf5; }
+:root, :root[data-theme='dark'] { --t-worker: #ff9f5a; --t-job: #5fd38d; --t-data: #3dd6c6; --t-api: #8fb3ff; --t-ai: #c9a7ff; --t-browser: #a9a396; --t-server: #ff8fb8; }
+:root[data-theme='light'] { --t-worker: #a8480a; --t-job: #17803f; --t-data: #0f8a7e; --t-api: #2f5fb8; --t-ai: #6c3fc4; --t-browser: #6d6960; --t-server: #b3305f; }
+:root[data-theme='blueprint'] { --t-worker: #ffc59e; --t-job: #9ff0c0; --t-data: #8ff0e2; --t-api: #d6e6ff; --t-ai: #ecdcff; --t-browser: #c9dbf5; --t-server: #ffd0e2; }
 
 .hood-toggle { border-color: var(--workshop); background: color-mix(in srgb, var(--workshop) 5%, transparent); }
 .hood-toggle:hover { background: color-mix(in srgb, var(--workshop) 11%, transparent); }
