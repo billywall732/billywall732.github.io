@@ -478,7 +478,7 @@ export const projects = [
       'Nothing is stored: each chat lives in memory and is gone when you close it.',
     ],
     status: 'live',
-    statusNote: 'Self-hosted for now, so it may be offline at times. Moving to a free Hugging Face Space later.',
+    statusNote: 'Live now, but you need my approval and a password to get in. It will move to Google Cloud later.',
     updated: '2026-12-01',
     next: [
       'Test it against real conversations in both languages',
@@ -517,7 +517,7 @@ export const projects = [
 //   signal-doctor (Dec 2026): signal_doctor/graph (LangGraph), signal_doctor/rag (LlamaIndex + Chroma,
 //     multilingual-e5-small embeddings, rank-bm25 hybrid search in retriever.py, a scikit-learn router in
 //     router.py), signal_doctor/llm.py (Claude Haiku, fallback only), app.py (Gradio). Served from a
-//     self-hosted PC through a Cloudflare Tunnel (start-public.bat); a free Hugging Face Space comes later
+//     self-hosted PC through a Cloudflare Tunnel (start-public.bat); moving to Google Cloud later
 
 // "Under the Hood" on Workshop (#under-the-hood): what each app talks to. Apps are listed by slug;
 // their name, icon, accent and kicker come from projects above. Each service sits in the middle
