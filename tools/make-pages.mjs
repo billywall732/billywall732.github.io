@@ -77,6 +77,7 @@ console.log(`Wrote ${projects.length} project pages: ${projects.map((p) => `/pro
 const RENAMED = {
   'portfolio-ledger': 'wall-street-ledger', // renamed Nov 12, 2026
   'happily-ever-wall': 'wall-wedding', // renamed Nov 12, 2026
+  'keys-boating-report': 'slack-tide', // renamed Dec 2026
 };
 const redirect = (to, name) => `<!doctype html>
 <html lang="en">
