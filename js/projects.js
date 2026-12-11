@@ -126,14 +126,12 @@ export const projects = [
     ],
     status: 'live',
     statusNote: 'Live. Install it on your phone from slacktide.offthewall.dev.',
-    updated: '2026-12-10',
+    updated: '2026-12-11',
     next: [
-      'Spot sheet with that spot’s own weather',
-      'UV index on the hourly tab',
-      'Fonts served from the app itself, for a faster first load',
+      'Tune the ratings from real trip notes',
     ],
     tags: ['React', 'Cloudflare Workers', 'Cloudflare KV', 'NOAA data'],
-    toolkit: ['React', 'Vite', 'Cloudflare Workers', 'Cloudflare KV', 'NOAA data'],
+    toolkit: ['React', 'Vite', 'Cloudflare Workers', 'Cloudflare KV', 'NOAA data', 'Open-Meteo'],
     url: 'https://slacktide.offthewall.dev/',
     code: null,
     follow: false, // private repo
@@ -506,7 +504,7 @@ export const projects = [
 //     (a Cloudflare Worker calling the GitHub API), .github/workflows/deploy.yml (Actions, Pages)
 //   my-budget-ledger: index.html (Supabase with Google sign-in, IndexedDB, SheetJS, SVG charts, Web Share)
 //   slack-tide (private repo, Dec 2026): package.json (React, Vite), wrangler.jsonc (a KV namespace, a Cron
-//     Trigger), worker/sources (NWS forecast and alerts, CO-OPS tides, NDBC buoys)
+//     Trigger), worker/sources (NWS forecast and alerts, CO-OPS tides, NDBC buoys, Open-Meteo UV)
 //   portfolio-ledger: index.html (Google sign-in, Drive v3 for now, IndexedDB, SheetJS), worker/src (Finnhub, CoinGecko)
 //   contrail/: d3 + topojson + world-atlas/us-atlas, Nominatim (app.js), OurAirports
 //     (tools/build-airports.mjs), Supabase for members (shared/store.js)
@@ -724,7 +722,7 @@ export const hood = {
 //   snow-surf-report, my-budget-ledger, portfolio-ledger, loop-lab/: as in the Toolkit note above.
 //     portfolio-ledger saves to Google Drive today and has no Supabase code yet, so no Supabase wire;
 //     its Prices API is planned, so dashed
-//   slack-tide: as in the Toolkit note above. The weather wire is NWS, CO-OPS and NDBC (all NOAA); the
+//   slack-tide: as in the Toolkit note above. The weather wire is NWS, CO-OPS and NDBC (all NOAA) plus Open-Meteo UV; the
 //     Cron Trigger saves tomorrow's forecast to KV each night
 //   signal-doctor: as in the Toolkit note above. Claude is called from signal_doctor/llm.py only when a
 //     question is off-script, capped per session and per day (SD_DAILY_LLM_CALLS)
