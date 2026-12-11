@@ -579,7 +579,7 @@ export const hood = {
     { slug: 'slack-tide',
       blurb: 'One Cloudflare Worker serves the phone app and does all the fetching, so the page never talks to NOAA directly.',
       steps: [
-        'Open the app and the <b>Slack Tide API</b> fetches the hourly forecast, marine alerts, tides and buoy readings from <b>NOAA</b>, and keeps them for half an hour.',
+        'Open the app and the <b>Slack Tide API</b> fetches the hourly forecast, marine alerts, tides and buoy readings from <b>NOAA</b>, and caches them.',
         'Each activity’s score is worked out in your browser from that one forecast.',
         'Favorite spots are shared and saved in <b>Cloudflare KV</b>. Saving one needs an edit code.',
         'Every night a <b>Cloudflare Cron</b> job saves tomorrow’s forecast, so the next morning can show what changed.',
