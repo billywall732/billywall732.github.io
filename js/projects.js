@@ -105,6 +105,41 @@ export const projects = [
     image: '/img/fantasy-football.webp',
   },
   {
+    slug: 'slack-tide',
+    name: 'Slack Tide',
+    kicker: 'Boating Forecast',
+    icon: '🚤',
+    accent: '#2b8ad9',
+    tagline: 'Wind, tides and seas for the Florida Keys, and what the day on the water is good for.',
+    blurb: 'Plan a day on the water around the Florida Keys. Slack Tide reads the NOAA forecast, tides and buoys, then tells you which of eight boating activities are a go, a maybe or a no-go on the bay side and the ocean side, and the best time window for each. It installs on your phone like an app.',
+    highlights: [
+      'A go, maybe or no-go for eight activities, from lobstering to offshore fishing, for the bay side and the ocean side',
+      'The best time window for today or tomorrow, plus a note on what changed since last night’s forecast',
+      'Real NOAA wind, seas, tides and marine alerts, with lobster and stone crab seasons built in',
+    ],
+    why: 'Planning a day on the water in the Keys meant checking the wind, the tide chart, the marine forecast and the season calendar one by one, the night before and again in the morning. I wanted one phone screen that answers “is it a good boat day, and what should we do with it?”',
+    how: [
+      'One Cloudflare Worker serves the app and fetches and caches the free NOAA forecast, tide and buoy data.',
+      'Each activity is scored for wind, seas, rain and tide on each side of the Keys. A marine alert, like a small craft advisory, sets the side it covers to no-go.',
+      'Favorite fishing and diving spots are saved in Cloudflare KV, and changing them takes an edit code.',
+      'A nightly job saves tomorrow’s forecast so the morning view can show what changed. The app also opens offline from your last saved forecast.',
+    ],
+    status: 'live',
+    statusNote: 'Live. Install it on your phone from slacktide.offthewall.dev.',
+    updated: '2026-12-10',
+    next: [
+      'Spot sheet with that spot’s own weather',
+      'UV index on the hourly tab',
+      'Fonts served from the app itself, for a faster first load',
+    ],
+    tags: ['React', 'Cloudflare Workers', 'Cloudflare KV', 'NOAA data'],
+    toolkit: ['React', 'Vite', 'Cloudflare Workers', 'Cloudflare KV', 'NOAA data'],
+    url: 'https://slacktide.offthewall.dev/',
+    code: null,
+    follow: false, // private repo
+    image: '/img/slack-tide.webp',
+  },
+  {
     slug: 'budget-ledger',
     name: 'Budget Ledger',
     kicker: 'Money Tool',
@@ -423,42 +458,6 @@ export const projects = [
     art: 'steps',
   },
   {
-    slug: 'keys-boating-report',
-    name: 'Keys Boating Report',
-    kicker: 'Boating Forecast',
-    icon: '🚤',
-    accent: '#2b8ad9',
-    tagline: 'Wind, tides and seas for the Florida Keys, and what the day on the water is good for.',
-    blurb: 'A morning boating report for the Florida Keys: wind, seas, tides and visibility rolled into a simple go / maybe / stay-in call, plus the day’s best bet, whether that’s lobstering, diving, a sandbar day or offshore fishing.',
-    highlights: [
-      'A 1–5 boating rating for the bayside, the reef and offshore',
-      'The best activity for the day: lobstering, diving and snorkeling, a sandbar day, or offshore fishing',
-      'Lobster season built in: the two-day mini season in late July and the regular season from August 6 to March 31',
-    ],
-    why: 'Planning a day on the water in the Keys means checking the wind, the tide chart, the marine forecast and the lobster calendar one by one. I wanted one morning answer to “is it a good boat day, and what should we do with it?”',
-    how: [
-      'Pull free public data each morning: NOAA buoys and reef stations for wind and seas, NOAA tide stations for the tides, and the National Weather Service marine forecast for the Keys waters.',
-      'Score the day for each kind of trip: calm, clear water for diving and lobstering; light wind and the right tide for the sandbar; a workable sea state for running offshore.',
-      'Check the calendar: lobster mini season and the regular season, with a reminder to confirm the current FWC rules (bag limits, closed areas) before heading out.',
-      'One Cloudflare Worker serves the app and fetches and caches the NOAA data. A nightly job saves tomorrow’s forecast so the morning view can show what changed.',
-    ],
-    status: 'live',
-    statusNote: 'Live. Install it on your phone from slacktide.offthewall.dev.',
-    updated: '2026-12-10',
-    next: [
-      'Spot sheet with that spot’s own weather',
-      'UV index on the hourly tab',
-      'Fonts served from the app itself, for a faster first load',
-    ],
-    tags: ['React', 'Cloudflare Workers', 'Cloudflare KV', 'NOAA data'],
-    toolkit: ['React', 'Vite', 'Cloudflare Workers', 'Cloudflare KV', 'NOAA data'],
-    url: 'https://slacktide.offthewall.dev/',
-    code: null,
-    follow: false, // private repo
-    image: null,
-    art: 'boat',
-  },
-  {
     slug: 'signal-doctor',
     name: 'Signal Doctor',
     kicker: 'Chat App',
@@ -506,6 +505,8 @@ export const projects = [
 //   the league repo: fetch.mjs (ESPN, Google Sheets), notify.mjs (Nodemailer), worker-refresh
 //     (a Cloudflare Worker calling the GitHub API), .github/workflows/deploy.yml (Actions, Pages)
 //   my-budget-ledger: index.html (Supabase with Google sign-in, IndexedDB, SheetJS, SVG charts, Web Share)
+//   slack-tide (private repo, Dec 2026): package.json (React, Vite), wrangler.jsonc (a KV namespace, a Cron
+//     Trigger), worker/sources (NWS forecast and alerts, CO-OPS tides, NDBC buoys)
 //   portfolio-ledger: index.html (Google sign-in, Drive v3 for now, IndexedDB, SheetJS), worker/src (Finnhub, CoinGecko)
 //   contrail/: d3 + topojson + world-atlas/us-atlas, Nominatim (app.js), OurAirports
 //     (tools/build-airports.mjs), Supabase for members (shared/store.js)
@@ -575,6 +576,14 @@ export const hood = {
         'Members’ wallets save to <b>Supabase</b>; the travel profile comes from Contrail.',
         'Ask about your cards and the <b>Assistant API</b> sends the question to <b>Claude</b>, keeping the key off the page.',
       ] },
+    { slug: 'slack-tide',
+      blurb: 'One Cloudflare Worker serves the phone app and does all the fetching, so the page never talks to NOAA directly.',
+      steps: [
+        'Open the app and the <b>Slack Tide API</b> fetches the hourly forecast, marine alerts, tides and buoy readings from <b>NOAA</b>, and keeps them for half an hour.',
+        'Each activity’s score is worked out in your browser from that one forecast.',
+        'Favorite spots are shared and saved in <b>Cloudflare KV</b>. Saving one needs an edit code.',
+        'Every night a <b>Cloudflare Cron</b> job saves tomorrow’s forecast, so the next morning can show what changed.',
+      ] },
     { slug: 'budget-ledger',
       blurb: 'The simplest wiring here: one HTML file and one database.',
       steps: [
@@ -617,18 +626,19 @@ export const hood = {
     { id: 'actions', type: 'job', name: 'GitHub Actions', sub: 'Scheduled and on-demand jobs' },
     { id: 'chrome', type: 'job', name: 'Headless Chrome', sub: 'Playwright, inside GitHub Actions' },
     { id: 'codebreaker', type: 'worker', name: 'Code Breaker API', sub: 'Cloudflare Worker · Run button, once a day' },
-    { id: 'cron', type: 'job', name: 'Cloudflare Cron', sub: 'Timed runs for the Stats, Code Breaker and Wedding APIs' },
+    { id: 'cron', type: 'job', name: 'Cloudflare Cron', sub: 'Timed runs for the Stats, Code Breaker, Wedding and Slack Tide APIs' },
     { id: 'stats', type: 'worker', name: 'Stats API', sub: 'Cloudflare Worker · visit counts every 10 min' },
     { id: 'assistant', type: 'worker', name: 'Assistant API', sub: 'Cloudflare Worker · Claude calls, member check, daily cap' },
     { id: 'prices', type: 'worker', name: 'Prices API', sub: 'Cloudflare Worker · keeps price keys private', planned: true },
     { id: 'access', type: 'api', name: 'Cloudflare Access', sub: 'Google sign-in gate for the admin desk' },
     { id: 'wedding-api', type: 'worker', name: 'Wedding API', sub: 'Cloudflare Worker · guest site, RSVPs, admin desk' },
+    { id: 'slack-tide-api', type: 'worker', name: 'Slack Tide API', sub: 'Cloudflare Worker · serves the app, caches NOAA, saves spots' },
     { id: 'browser', type: 'browser', name: 'Your browser', sub: 'Web Audio, SheetJS, IndexedDB' },
     { id: 'tunnel', type: 'api', name: 'Cloudflare Tunnel', sub: 'Password gate in front of a self-hosted server' },
     { id: 'sd-server', type: 'server', name: 'Signal Doctor server', sub: 'Python, LangGraph and Gradio on a self-hosted PC' },
   ],
   right: [
-    { id: 'weather', type: 'api', name: 'Open-Meteo + NOAA', sub: 'Snow, swell, tides, buoys' },
+    { id: 'weather', type: 'api', name: 'Open-Meteo + NOAA', sub: 'Snow, swell, tides, buoys, boating forecasts' },
     { id: 'notify', type: 'api', name: 'Email + Web Push', sub: 'Morning alerts and score emails' },
     { id: 'espn', type: 'api', name: 'ESPN Fantasy', sub: 'Scores and rosters' },
     { id: 'goatcounter', type: 'api', name: 'GoatCounter', sub: 'Cookie-free visit counts' },
@@ -675,6 +685,10 @@ export const hood = {
     ['assistant', 'supabase', ['contrail', 'wallet']],
     ['wallet', 'supabase', ['wallet']],
     ['wallet', 'assistant', ['wallet']],
+    ['slack-tide', 'slack-tide-api', ['slack-tide']],
+    ['slack-tide-api', 'weather', ['slack-tide']],
+    ['slack-tide-api', 'cf-data', ['slack-tide']],
+    ['cron', 'slack-tide-api', ['slack-tide']],
     ['budget-ledger', 'supabase', ['budget-ledger']],
     ['budget-ledger', 'browser', ['budget-ledger']],
     ['wall-street-ledger', 'browser', ['wall-street-ledger']],
@@ -710,6 +724,8 @@ export const hood = {
 //   snow-surf-report, my-budget-ledger, portfolio-ledger, loop-lab/: as in the Toolkit note above.
 //     portfolio-ledger saves to Google Drive today and has no Supabase code yet, so no Supabase wire;
 //     its Prices API is planned, so dashed
+//   slack-tide: as in the Toolkit note above. The weather wire is NWS, CO-OPS and NDBC (all NOAA); the
+//     Cron Trigger saves tomorrow's forecast to KV each night
 //   signal-doctor: as in the Toolkit note above. Claude is called from signal_doctor/llm.py only when a
 //     question is off-script, capped per session and per day (SD_DAILY_LLM_CALLS)
 //   Wall Wedding: its own private repo. Its gallery storage (R2) is switched on in the wedding month,
