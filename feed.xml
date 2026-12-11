@@ -6,9 +6,18 @@
   <id>https://offthewall.dev/</id>
   <link rel="self" type="application/atom+xml" href="https://offthewall.dev/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://offthewall.dev/home/"/>
-  <updated>2026-12-01T12:00:00Z</updated>
+  <updated>2026-12-10T12:00:00Z</updated>
   <author><name>Billy Wall</name><uri>https://offthewall.dev/</uri></author>
   <icon>https://offthewall.dev/img/icon-192.png</icon>
+  <entry>
+    <title>Keys Boating Report</title>
+    <id>https://offthewall.dev/projects/keys-boating-report/</id>
+    <link rel="alternate" type="text/html" href="https://offthewall.dev/projects/keys-boating-report/"/>
+    <updated>2026-12-10T12:00:00Z</updated>
+    <category term="live" label="Live"/>
+    <summary>Wind, tides and seas for the Florida Keys, and what the day on the water is good for.</summary>
+    <content type="html">&lt;p&gt;A morning boating report for the Florida Keys: wind, seas, tides and visibility rolled into a simple go / maybe / stay-in call, plus the day’s best bet, whether that’s lobstering, diving, a sandbar day or offshore fishing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Live:&lt;/strong&gt; Live. Install it on your phone from slacktide.offthewall.dev.&lt;/p&gt;&lt;p&gt;What’s next:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Spot sheet with that spot’s own weather&lt;/li&gt;&lt;li&gt;UV index on the hourly tab&lt;/li&gt;&lt;li&gt;Fonts served from the app itself, for a faster first load&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href=&quot;https://slacktide.offthewall.dev/&quot;&gt;Open Keys Boating Report&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Signal Doctor</title>
     <id>https://offthewall.dev/projects/signal-doctor/</id>
@@ -26,15 +35,6 @@
     <category term="live" label="Live"/>
     <summary>Schedule, travel, registry and RSVPs for our wedding guests.</summary>
     <content type="html">&lt;p&gt;Everything guests need for the big day: the schedule, travel and places to stay, the registry, and RSVPs, all in one place.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Live:&lt;/strong&gt; Live for our guests.&lt;/p&gt;&lt;p&gt;What’s next:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Open the photo gallery for the wedding month&lt;/li&gt;&lt;/ul&gt;</content>
-  </entry>
-  <entry>
-    <title>Keys Boating Report</title>
-    <id>https://offthewall.dev/projects/keys-boating-report/</id>
-    <link rel="alternate" type="text/html" href="https://offthewall.dev/projects/keys-boating-report/"/>
-    <updated>2026-11-12T12:00:00Z</updated>
-    <category term="workbench" label="On the Workbench"/>
-    <summary>Wind, tides and seas for the Florida Keys, and what the day on the water is good for.</summary>
-    <content type="html">&lt;p&gt;A morning boating report for the Florida Keys: wind, seas, tides and visibility rolled into a simple go / maybe / stay-in call, plus the day’s best bet, whether that’s lobstering, diving, a sandbar day or offshore fishing.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;On the Workbench:&lt;/strong&gt; Planning the data sources and the scoring.&lt;/p&gt;&lt;p&gt;What’s next:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Pick the buoys and tide stations from Key Largo to Key West&lt;/li&gt;&lt;li&gt;A first daily rating for boating conditions&lt;/li&gt;&lt;li&gt;Activity picks, with the lobster season calendar&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
   <entry>
     <title>Loop Lab</title>
