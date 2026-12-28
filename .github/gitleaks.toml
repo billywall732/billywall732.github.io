@@ -1,0 +1,10 @@
+# Secret scan settings for .github/workflows/checks.yml. Keeps every default gitleaks rule.
+[extend]
+useDefault = true
+
+# The Supabase publishable key is public by design (row-level security protects the data).
+# Only this exact value is allowed; any other key still fails.
+[[allowlists]]
+description = "Supabase publishable key"
+regexTarget = "secret"
+regexes = ['''^sb_publishable_wq-M9vvKebeudJjhiuZicA_-SSeSAgu$''']
