@@ -13,7 +13,7 @@ Checked against the Claude Code commands reference (code.claude.com/docs/en/comm
 - `/agents` — on v2.1.198 and later, only prints a reminder to ask Claude about subagents or to edit `.claude/agents/` (older versions open a manager). Reach for it to check that `code-reviewer` and `security-auditor` are loaded.
 - `/mcp` — lists MCP servers and their sign-ins. Reach for it to check that Playwright and Notion are actually connected, e.g. `/mcp reconnect all`.
 - `/permissions` — views the allow, ask and deny rules. Reach for it to audit what runs without asking; `git push` and `wrangler deploy` must stay on ask.
-- `/hooks` — views the hook setup. Reach for it to confirm the `validate.ps1` safety hook is registered as a PreToolUse hook.
+- `/hooks` — views the hook setup. Reach for it to confirm your user-level `validate.sh` safety hook is registered as a PreToolUse hook.
 
 ## Keepers
 
